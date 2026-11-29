@@ -1,10 +1,10 @@
 ---
 title: "Usage and plan"
 tag: "New"
-description: "See which plan your organization is on, what it allows, how much is in use, and how many AI tokens you've used."
+description: "See which plan your organization is on, what it allows, how much is in use, your AI credit, and how many AI tokens you've used."
 ---
 
-Come here to see if you're near a limit, what your plan includes, or where your AI usage is going. **Settings > Usage and plan** shows your plan, how close you are to its limits and, for admins, how many AI tokens your organization used. For prices, see [rubixkube.ai/pricing](https://rubixkube.ai/pricing).
+Come here to see if you're near a limit, what your plan includes, how much AI credit is left, or where your AI usage is going. **Settings > Usage and plan** shows your plan, how close you are to its limits, your AI credit and, for admins, how many AI tokens your organization used. For prices, see [rubixkube.ai/pricing](https://rubixkube.ai/pricing).
 
 <Frame>
   <img className="block dark:hidden" src="/images/console/settings-usage-light.png" alt="Usage and plan page with the current plan, limits and AI usage" />
@@ -18,8 +18,9 @@ Come here to see if you're near a limit, what your plan includes, or where your 
 | Environments | 1 | 3 | No limit |
 | Investigations a month | 10 | 100 | 300 |
 | Users | 1 | 5 | 1,000 |
+| AI credit a month | $5 | $200 | Set for your organization |
 
-Enterprise limits are set for your organization, so yours can differ. If your organization has its own limit for environments or users, the page shows that one.
+Enterprise limits are set for your organization, so yours can differ. If your organization has its own limit, the page shows that one. Your own limit is the least you get: when your plan gives more, you get the plan's.
 
 Only Individual has limits on features. **Business and Enterprise** add:
 
@@ -32,14 +33,25 @@ Only Individual has limits on features. **Business and Enterprise** add:
 - Inviting people to your organization
 - More than one environment
 
-On Individual, these pages tell you the feature comes with Business.
+On Individual, these pages tell you the feature comes with Business. RubixKube also refuses them if you try another way, such as through the API.
+
+If your plan changes to one without a feature, nothing you set up is deleted. It pauses, and starts again when your plan includes it.
+
+## Business trial
+
+A trial gives you everything Business includes, until a date. The plan card says **Business trial** and shows **Trial ends** with the day.
+
+When the trial ends, your organization goes back to the plan it had before, usually Individual. Nothing is deleted. Features that only come with Business pause, as above. To keep Business, an admin pays for it in [Billing](/using/billing) before the trial ends.
+
+Some trials are run with you by the RubixKube team. For those, **Settings > Billing** says there is nothing to pay in the console. Talk to the team about what comes next.
 
 ## Limits
 
-The **Limits** section shows three rows, each with how much is in use:
+The **Limits** section shows each limit with how much is in use:
 
 - **Environments**: the systems RubixKube watches.
 - **Investigations this month**: RCA reports this calendar month. The row shows when the count resets, on the first of the next month in UTC.
+- **AI credit this month**: what conversations and automations on RubixKube's models cost this month, in US dollars, with the day it resets. Only admins see this row.
 - **Users**: the people in your organization.
 
 A row reads **Near limit**, **At limit** or **Over limit** as it fills up. When a row is full, it also says what the next plan includes.
@@ -47,6 +59,63 @@ A row reads **Near limit**, **At limit** or **Over limit** as it fills up. When 
 ## What counts as an investigation
 
 One RCA report is one investigation. Chat with Rubix isn't an investigation, and neither is an automation that only sends a message.
+
+## AI credit
+
+Your plan includes AI credit each month, in US dollars. It pays for Rubix's work on the models RubixKube hosts.
+
+What counts against it:
+
+- Your chats with Rubix.
+- Your own automations that call Rubix.
+- Rubix answering when someone mentions **@Rubix** in a comment.
+
+What doesn't count:
+
+- Investigations. RCAs have their own limit, above.
+- What RubixKube runs for you, such as triage.
+- Anything that runs on [your own model provider](/using/models).
+
+Each response costs what its tokens cost at the model's standard price. The month's credit resets on the 1st, at midnight UTC.
+
+### When the credit runs out
+
+Your admins get an email when your organization has used 80% of the month's credit, and again at 100%.
+
+Once the month's credit is used, Rubix uses any credit you bought (below). When that's gone too, on Individual, new chats on RubixKube's models stop until the 1st. So do your own automations and Rubix in comments. Rubix says so in the chat, with the day it resets. What RubixKube runs for you, such as triage and RCAs, keeps going. Chats on your own model provider keep going too.
+
+In the chat, admins and Billing members see **Buy credit**. Everyone else sees **Ask an admin**, which tells your admins you need more. You can ask once an hour. On Individual, the card also offers an upgrade.
+
+<Note>
+  On Business and Business trial, the monthly AI credit and investigation limits don't stop work today. Your admins still get the emails at 80% and 100%.
+</Note>
+
+### Buy credit
+
+The **AI credit** section shows how much bought credit your organization has. Bought credit is used after the month's included credit runs out, and it doesn't reset each month.
+
+Admins and Billing members can buy it on Individual, Business and Business trial. Enterprise credit is set for your organization, so there is nothing to buy.
+
+<Steps>
+  <Step title="Pick an amount">
+    Click **Buy credit**. Pick $100 or $200, or **Other** for any whole amount from $50 to $1,000.
+  </Step>
+  <Step title="Check your billing details">
+    The first time, fill in your billing details. They go on the invoice.
+  </Step>
+  <Step title="Pay">
+    Click **Continue to payment**. The payment page opens in a new tab. Pay by card or UPI through Razorpay.
+  </Step>
+  <Step title="Come back">
+    Come back to the console tab. The new balance shows there.
+  </Step>
+</Steps>
+
+It's a one-time purchase in US dollars, not a subscription.
+
+### Redeem a code
+
+If RubixKube gave you a code, click **Redeem a code**, enter it and click **Redeem**. Its credit goes on your organization's balance. Each code works once per organization.
 
 ## AI usage
 
@@ -60,17 +129,23 @@ You see **Total tokens**, **In**, **Out**, **Daily average** and a chart per day
 
 ## Change your plan
 
-An admin sees one button on the plan card: **Upgrade to Business**, **Talk to us about Enterprise** or **Contact RubixKube**. It starts an email to the RubixKube team. Anyone else sees "Ask an admin to upgrade".
+An admin sees one button on the plan card:
+
+- On Individual, **Upgrade to Business** opens [Billing](/using/billing) with Business picked.
+- On Business, **Talk to us about Enterprise** starts an email to the RubixKube team.
+- On Enterprise, **Contact RubixKube** starts an email to the team.
+
+Anyone else sees "Ask an admin to upgrade".
 
 <CardGroup cols={2}>
+  <Card title="Billing" icon="credit-card" href="/using/billing">
+    Pay for Business, see invoices, cancel.
+  </Card>
   <Card title="Members" icon="users" href="/using/members">
-    Invite people to your organization.
+    Invite people and choose their roles.
   </Card>
   <Card title="Models" icon="microchip" href="/using/models">
     Choose models and add your own provider.
-  </Card>
-  <Card title="Automations" icon="diagram-project" href="/using/automations">
-    Run steps when something happens.
   </Card>
   <Card title="RCAs" icon="file-lines" href="/using/rca-reports">
     What an investigation produces.

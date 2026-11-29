@@ -64,7 +64,13 @@ Find what you're seeing, and try the fix under it.
     Some terminals cut long pastes. Use `/paste` to read from the clipboard, or Ctrl+G to write in your editor.
   </Accordion>
   <Accordion title="Mouse clicks do odd things, or I can't select text">
-    In Browse, dragging selects and copies. Shift-drag uses your terminal's own selection. Set `RUBIX_MOUSE=0` to turn the mouse off.
+    In chat and Browse, dragging selects and copies. Shift-drag uses your terminal's own selection. Set `RUBIX_MOUSE=0` to turn the mouse off.
+  </Accordion>
+  <Accordion title="I can't scroll back through the chat in my terminal">
+    Since 0.1.4, chat runs full screen and scrolls inside the window. Use the mouse wheel, PgUp and PgDn, or Ctrl+Home for the start. Set `RUBIX_FULLSCREEN=0` to go back to the inline chat and your terminal's own scrollback.
+  </Accordion>
+  <Accordion title="--json prints text">
+    Update to 0.1.4 or newer: `npm install -g @rubixkube/rubix@latest`. In 0.1.3, `--json` after a command such as `rubix status --json` printed text.
   </Accordion>
   <Accordion title="Links show as raw text, or don't open">
     Set `RUBIX_LINKS=1` to turn terminal hyperlinks on, or `RUBIX_LINKS=0` to turn them off.

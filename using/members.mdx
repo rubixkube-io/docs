@@ -14,27 +14,46 @@ Inviting people needs **Business and Enterprise**. On Individual, the page tells
 
 ## Roles
 
-Each person shows one of three roles:
+Each person has one role in each organization. The role decides what they can change. Everyone can see the organization's environments, incidents, RCAs, Tasks, automations, skills and integrations.
 
-| Role | What it means |
+| Role | What they can do |
 |---|---|
-| **Owner** | Can do everything an Admin can. An Owner can't be removed from this page. |
-| **Admin** | Invites and removes people, and changes organization settings such as the name, Slack channels, incident settings and automations. Sees **Activity** and AI usage. |
-| **Member** | Sees everything the organization sees and works with Rubix, incidents and Tasks. Settings that need an admin say so. |
+| **Viewer** | Sees the work. Chats with Rubix in Observe mode, on the organization's model. Can't change anything. |
+| **Manager** | Runs the day-to-day work. Changes incidents, RCAs and Tasks, and assigns Tasks. Changes environment labels, source links and observer settings. Runs automations and answers their approvals. Chats with Rubix in any mode and picks the model. Sees who's in the organization. |
+| **Billing** | Sees what a Viewer sees, and pays for the organization: buys AI credit, redeems codes, and sees the plan and invoices. |
+| **Admin** | Can do everything. Invites people and changes their roles, connects and deletes sources, sets up integrations, automations, skills, API keys and organization settings, and pays. Sees **Activity** and AI usage. |
+
+Some rules that follow from this:
+
+- Viewers and Billing members chat in Observe mode only. They can't take a chat into Assist or Auto, and can't choose another model.
+- Through an integration, a Viewer or Billing person runs only tools that read. Managers can run any tool, and Rubix asks before each change.
+- Creating and editing automations stays with admins. Managers can run them.
+- A role covers the whole organization. You can't limit someone to some environments or sources yet.
+- A role change applies on the person's next action. They don't need to sign in again.
+
+People who were a **Member** before these roles are now **Managers**, so nobody lost access. Someone shown as **Owner** keeps their role and can't be changed or removed from this page.
+
+The console hides buttons a role can't use. If someone reaches a change anyway, RubixKube refuses it.
 
 ## Invite someone
 
 <Steps>
   <Step title="Open the dialog">
-    On **Settings > Members**, click **Invite**.
+    On **Settings > Members**, click **Invite**. Only admins see this button.
   </Step>
-  <Step title="Enter their email">
-    In **Invite someone**, enter the address and click **Send invitation**.
+  <Step title="Enter their email and role">
+    In **Invite someone**, enter the address and pick a **Role**. Viewer is picked by default. Each role shows a line about what it can do. Click **Send invitation**.
   </Step>
   <Step title="They join">
-    They get an email with a link. Once they join, they see everything your organization sees. They join as a Member.
+    They get an email with a link. Once they join, they have the role you picked.
   </Step>
 </Steps>
+
+Invites sent before these roles existed make the person a Manager.
+
+## Change someone's role
+
+Admins click the menu on a person's row and choose **Change role**. Pick the new role and click **Save**. You can't change your own role.
 
 ## Manage invites
 

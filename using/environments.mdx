@@ -41,7 +41,7 @@ A source that stays quiet moves to **Archived** at the bottom of the page. Its i
 
 ### Label a source
 
-Admins can do all of this from the page:
+Admins and Managers can do all of this from the page:
 
 - Click the labels on a source to add or remove one. Type a new name and pick **Create** to make a new environment.
 - Click **Add source** in an environment's header to pull sources in.
@@ -103,7 +103,7 @@ A tool connected by webhook sends events. Nothing runs in it, so its page is dif
 
 The same thing often shows up twice. Datadog reports a host, and your cluster has it as a node. RubixKube links them, so incidents from both land on one and Rubix reads both when it investigates.
 
-The **Correlate sources** automation looks for these links. When two sources share an id, RubixKube links them by itself and tells you once under **Right now**. Admins can pick **Unlink**, or **Got it** to clear the line.
+The **Correlate sources** automation looks for these links. When two sources share an id, RubixKube links them by itself and tells you once under **Right now**. Admins and Managers can pick **Unlink**, or **Got it** to clear the line.
 
 When the only evidence is a name, Rubix asks.
 
@@ -112,7 +112,7 @@ When the only evidence is a name, Rubix asks.
   <img className="hidden dark:block" src="/images/console/source-links-dark.png" alt="A question under Right now asking if two nodes are the same machine, with Yes, No and Skip for now" />
 </Frame>
 
-The question shows both sides and the reason. Admins answer it. Everyone else sees it.
+The question shows both sides and the reason. Admins and Managers answer it. Everyone else sees it.
 
 - **Yes** (`Y`) links them.
 - **No** (`N`) means Rubix doesn't ask about this one again.
@@ -145,7 +145,7 @@ A row can also say what it holds, such as `Holds orders-api, payments-api and 3 
 
 ## Change what an observer looks for
 
-Open a Kubernetes source and click **Configuration** in the side panel. Anyone can read it. Only admins can change it. Click **Save**, and the observer applies the change within a minute, with no restart.
+Open a Kubernetes source and click **Configuration** in the side panel. Anyone can read it. Admins and Managers can change it. Click **Save**, and the observer applies the change within a minute, with no restart.
 
 Only the Kubernetes observer takes these settings. Cloud and VM sources show a message that they can't be configured from here.
 
@@ -190,7 +190,7 @@ The console saves values for one source at a time. To set a value for a whole or
 
 ## Rename or delete a source
 
-Use the menu on a source's card or page.
+Use the menu on a source's card or page. Admins and Managers can rename a source. Only admins can delete one.
 
 <Warning>
   **Delete** can't be undone. For an observer source, its history and metrics are deleted, and the observer keeps running until you uninstall it. For a platform source, its incidents, history, webhook and automation are deleted, so its URL stops working. Remove the webhook from the tool too, or the tool keeps failing.

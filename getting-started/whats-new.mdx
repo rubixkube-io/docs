@@ -8,6 +8,24 @@ Here's what changed recently, newest first, and why you'd care. Some features ne
 
 ## November 2026
 
+### Roles
+
+- **Viewer, Manager, Billing and Admin.** Pick a role when you invite someone, and change it from the person's row. Viewers see the work and ask Rubix in Observe. Managers run incidents, RCAs, Tasks and automations. Billing members pay. Admins can do everything. People who were Members are now Managers. [Members](/using/members#roles).
+
+### Plans, billing and AI credit
+
+- **AI credit.** Each plan includes AI credit a month for chats and your own automations on RubixKube's models. Admins see how much is used on **Usage and plan** and get an email at 80% and 100%. [AI credit](/using/usage-and-plan#ai-credit).
+- **Buy credit or redeem a code.** Admins and Billing members buy credit from $50 to $1,000, or redeem a RubixKube code. Bought credit is used after the month's credit runs out. [Buy credit](/using/usage-and-plan#buy-credit).
+- **Pay for Business in the console.** **Upgrade to Business** opens **Settings > Billing**. Pay monthly or yearly, download invoices, and cancel any time. [Billing](/using/billing).
+- **Business trials.** A trial shows its end date on the plan card. When it ends, nothing you set up is deleted. [Business trial](/using/usage-and-plan#business-trial).
+
+### Rubix CLI 0.1.4
+
+- **Full-screen chat.** Chat fills the terminal and scrolls in place with the wheel, PgUp and PgDn. Ctrl+Home and Ctrl+End jump to the start and the latest. Drag to select and copy. Quitting leaves a clean prompt. Set `RUBIX_FULLSCREEN=0` to keep the old inline chat. [Chat in the terminal](/cli/usage#scroll-and-select).
+- **Ctrl+L redraws the screen.** [Commands](/cli/commands).
+- **`--json` after the command.** `rubix status --json`, `rubix incidents --json` and the other one-shot commands now print JSON. Before, they printed text. [Commands](/cli/commands).
+- Update with `npm install -g @rubixkube/rubix@latest`.
+
 ### Slack
 
 - **Incident threads.** Each new incident or group gets its own Slack thread. The first message follows the incident's status, and replies in the thread become comments on the incident. [Slack](/integrations/slack). Business and Enterprise.

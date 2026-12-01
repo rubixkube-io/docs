@@ -25,6 +25,21 @@ Keep asking in the same chat. Rubix remembers the conversation. You can type whi
 
 Chats are shared with the console. `/resume` picks an earlier chat, `rubix chat -s <id>` opens one from the shell, and `/new` starts a fresh one. Rubix gives each chat its title.
 
+## Scroll and select
+
+Chat fills the terminal window, like a full-screen app. The conversation scrolls above the input and follows new output.
+
+- The mouse wheel scrolls a few lines. PgUp and PgDn scroll half a window.
+- Ctrl+Home goes to the start of the conversation. Ctrl+End goes back to the latest and follows new output again.
+- Drag across text to select it. It's copied when you let go.
+- Ctrl+L draws the whole screen again.
+
+When you leave, the terminal goes back to a clean prompt, with no copy of the chat in its scrollback. The chat itself is saved, so `/resume` or `rubix chat -s <id>` opens it again.
+
+<Note>
+  To keep the older inline chat, which leaves the chat in your terminal's scrollback, set `RUBIX_FULLSCREEN=0`. `RUBIX_MOUSE=0` turns the mouse off.
+</Note>
+
 ## Approvals and questions
 
 What Rubix can do without asking depends on the mode. Change it with `/mode`, or press Shift+Tab to go through Observe, Assist and Auto. You can't go above your organization's highest mode. See [Modes](/using/modes).

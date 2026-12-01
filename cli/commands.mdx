@@ -36,7 +36,11 @@ This page lists everything the CLI does. `rubix help` and `rubix help <command>`
 | `--json` | `-p`, `ask`, `status`, lists, records | Prints JSON |
 | `-n, --limit <n>` | lists | How many rows to show. 20 by default, up to 200. |
 
-In a terminal, output has colour and links. When you pipe it, you get plain text. With `--json`, you get JSON.
+Options go after the command, as in `rubix status --json` or `rubix incidents --json -n 50`. In a terminal, output has colour and links. When you pipe it, you get plain text. With `--json`, you get JSON. If the command reading the output stops early, such as `head`, the CLI stops quietly.
+
+<Note>
+  In 0.1.3, `--json` after a command printed text. Update to 0.1.4 or newer with `npm install -g @rubixkube/rubix@latest`.
+</Note>
 
 ### Asking once
 
@@ -105,7 +109,10 @@ Type `/` in chat for the list. Your organization's saved commands from **Customi
 | Ctrl+O | Shows or hides Rubix's full work on the last reply |
 | Ctrl+C | Stops Rubix's reply. Press it twice when idle to leave. |
 | Ctrl+D | Leaves, when the input is empty |
-| Ctrl+L | Clears the terminal |
+| Ctrl+L | Draws the screen again |
+| PgUp / PgDn, mouse wheel | Scrolls the conversation |
+| Ctrl+Home / Ctrl+End | Goes to the start of the conversation, or back to the latest |
+| Drag | Selects text and copies it |
 | Ctrl+A / Ctrl+E | Start or end of the line |
 | Ctrl+K | Deletes to the end of the line |
 | Esc | Closes a list or panel, or skips Rubix's question |

@@ -9,6 +9,12 @@ keywords: ["kepler topology", "infrastructure map", "kepler inventory", "kepler 
 
 Kepler keeps a map of your infrastructure so it knows what you mean by a name. It builds the map by reading what is already on your machine: your kubeconfig, your SSH config, your cloud CLIs and the repositories in your workspaces. The scan runs in the background and keeps the map current. Ask about `checkout` or `db-7` and Kepler already knows which cluster, host or account you mean.
 
+In this tutorial (1:08), Kepler answers what changed in the payment namespace.
+
+<Frame>
+  <iframe className="w-full aspect-video rounded-xl" src="https://www.youtube-nocookie.com/embed/5cQJkjvK3hg?rel=0" title="Kepler Tutorial 01: Topology" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+</Frame>
+
 The map stays on your machine. Kepler only reads what you already have access to, and it does not contact your clusters until you have chosen a model.
 
 {/* SCREENSHOT: kepler/topology-map.png : state: Topology on the Map tab, the tree expanded to kind-kepler-docs > ns > kepler-docs > checkout, the workload selected and its detail on the right */}

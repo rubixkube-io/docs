@@ -62,9 +62,9 @@ Kepler cannot use the server's sign-in settings: they are malformed, they confli
 2. For a server you added, press **Edit**, or fix its entry in `~/.kepler/mcp.json`.
 3. For a server that came with a plugin, switch the plugin off and tell its author. Plugin files are read-only.
 
-## Sign-in says the server needs a client registered with its vendor
+## Sign-in says the server only lets apps it already knows sign in
 
-Some servers do not let apps register themselves, and Kepler has no app of its own for them. Ask the vendor for an OAuth client ID, then add it to the server's entry in `~/.kepler/mcp.json`:
+The server reads no client document and offers no registration, and Kepler has no client ID of its own for it. Ask the vendor for an OAuth client ID for Kepler, then add it to the server's entry in `~/.kepler/mcp.json`:
 
 ```json
 "oauth": { "clientId": "your-client-id", "callbackPort": 3119 }
@@ -72,9 +72,13 @@ Some servers do not let apps register themselves, and Kepler has no app of its o
 
 Press **Connect** again. For GitHub's MCP server, configure a GitHub OAuth App's client ID and secret first.
 
+## Sign-in says the server doesn't support PKCE
+
+The MCP standard requires PKCE, a protection that stops someone else from using your sign-in. The server does not offer it, so Kepler does not sign in to it. Tell the server's vendor. Every major MCP server we checked supports it.
+
 ## An integration keeps asking me to reconnect
 
-Kepler renews sign-ins in the background, so most integrations stay connected, and a brief network problem does not ask you to reconnect. RubixKube is the exception: it asks about once a day, because its server does not yet issue the token Kepler needs to renew the sign-in. Press **Connect** again when it asks.
+Kepler renews sign-ins in the background, so most integrations stay connected, and a brief network problem does not ask you to reconnect. A server also shows **Reconnect** when a tool needs more access than you granted, or when the server moves its sign-in to another provider. Press **Connect** once and it is fixed. RubixKube is the exception: it asks about once a day, because its server does not yet issue the token Kepler needs to renew the sign-in. Press **Connect** again when it asks.
 
 ## Topology says a source could not be scanned
 
@@ -201,6 +205,8 @@ Everything Kepler keeps lives in `~/.kepler` (on Windows, the equivalent under y
 
 ### What to include in a report
 
-Send us the Kepler version from **Settings > General > About**, your operating system and version, what you did and what you expected, the last 50 lines of `agent.log`, and a screenshot of the chat if it shows an error card. Take a look at the log excerpt first and remove anything you would not want to share.
+Use **Help > Report a Problem**. Kepler copies one line with its version and your operating system, and opens the feedback forum on Kepler's Discord. Start a post, paste the line, and say what you did and what you expected. Add a screenshot of the chat if it shows an error card.
+
+Kepler sends no logs. If we need them, we ask in your post. Check `agent.log` before you share it, and remove anything you would not want to share.
 
 <ContactSupport />

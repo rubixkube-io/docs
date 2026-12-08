@@ -1,0 +1,48 @@
+---
+title: "Kepler CLI"
+sidebarTitle: "Kepler CLI"
+description: "The kepler command: the same chats, approvals and models as the desktop app, in any terminal."
+keywords: ["kepler cli", "kepler terminal", "ai sre cli", "kepler command line"]
+"og:title": "Kepler CLI"
+"og:description": "Chat with Kepler from any terminal, on the same agent and sign-in as the app."
+---
+
+Kepler CLI, the `kepler` command, brings Kepler into your terminal. It talks to the same agent the desktop app runs, so the chats, approvals, plans, modes and models are the same in both. Sign in once, in either. An approval you answer in one disappears from the other.
+
+Kepler CLI needs the desktop app installed: it uses the app's agent.
+
+## Install
+
+Open **Settings > Experiments > CLI helper** and click **Install**. Kepler adds a `kepler` command for your user. It never asks for an administrator password. After you update the app, click **Update** there to get the matching Kepler CLI.
+
+## Chat
+
+```
+kepler                     chat in this folder
+kepler -c                  open this folder's last chat
+kepler resume [id]         choose a chat, or open one
+kepler -p "question"       ask once and print the answer
+kepler login | logout      sign in or out
+kepler --help              everything else
+```
+
+In a chat, type `/` for commands and `@` to pin a file, folder, chat, service, incident or runbook, as in the app's composer. `!` at the start of a line runs a command yourself, and Kepler sees its output with your next message. **Shift+Tab** changes the mode (Observe, Assist, Yolo), **Esc** stops Kepler, **Ctrl+V** pastes an image, and `?` lists every key.
+
+An approval is a list: **Yes**, **Yes for the rest of this chat**, **Yes always**, or **No** with what to do instead. Use the arrow keys and **Enter**, a number, or `y`, `a` or `n`.
+
+## Scripts
+
+`kepler -p` runs one prompt without the interface and prints the reply, so you can use Kepler in scripts and pipes. Text piped in is added to the prompt.
+
+```
+kubectl get events -n web | kepler -p "anything here I should worry about?"
+kepler -p --output-format json "list failing pods in web"
+```
+
+`--output-format` takes `text` (the reply only), `json` (one object when the run ends) or `stream-json` (one event per line). `--mode` sets the chat's mode for the run.
+
+## War rooms
+
+Start one with `/room` and what is breaking. The room's members are listed under the input, one row each: what it is doing, how long it has been at it, its tokens and what waits for your OK. Press the down arrow to select a member, **Enter** to open its chat, `x` to stop it and `d` to remove it.
+
+`/panes` shows the room side by side: each member in its own pane beside the lead, up to four. This uses [tmux](https://github.com/tmux/tmux/wiki). Inside tmux the panes open right there. Outside it, Kepler starts a tmux session with the room until you leave it. See [war rooms](/kepler/war-room) for how a room works.

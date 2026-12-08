@@ -198,6 +198,7 @@
             "group": "Using Kepler",
             "pages": [
               "kepler/workspace",
+              "kepler/terminal",
               "kepler/remote-access",
               "kepler/postures",
               "kepler/permissions",

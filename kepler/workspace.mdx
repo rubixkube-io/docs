@@ -124,6 +124,13 @@ Feed and Topology open from the sidebar.
 
 The Terminal is your shell, not an emulation. Open more shells with **New shell** in the tab strip. Copy with `Cmd+C` and paste with `Cmd+V` (`Ctrl+Shift+C` and `Ctrl+Shift+V` on Windows and Linux).
 
+Each tab shows what its program is doing, so you can leave a long job in one tab and work in another:
+
+- A tab takes the title its program sets, such as the chat's title when the tab runs Kepler CLI.
+- A notification the program sends shows even when you are looking at another tab.
+- A bell puts a dot on the tab.
+- A program that reports progress fills a ring on the tab.
+
 Every command you run gets a dot in the gutter: hollow while it runs, green when it exits 0, red otherwise. Click a command in the scrollback (its dot, or right-click anywhere in its output) and pick **Add to chat** to send the command and its output into the conversation. That is the fastest way to hand Kepler something you already ran.
 
 {/* TODO(screenshot) kepler/terminal-add-to-chat.png : state: Terminal panel with a kubectl command in the scrollback, its gutter dot clicked, the menu showing Add to chat / Copy command / Copy output

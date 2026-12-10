@@ -188,6 +188,52 @@ Windows support is early in this release. Kepler does not keep running in the ba
 
 Kepler needs WebKitGTK 4.1 and GTK 3. The `.deb` and `.rpm` packages declare them as dependencies, so a normal install pulls them in. If your package manager skipped them, install `libwebkit2gtk-4.1-0` and `libgtk-3-0` on Debian-based systems, or `webkit2gtk4.1` and `gtk3` on RPM-based systems, then start Kepler again.
 
+## Kepler CLI
+
+### "command not found: kepler"
+
+1. Open **Settings > Experiments > CLI helper** in the app. If it says **Install CLI helper**, click **Install**.
+2. Open a new terminal. A terminal that was open before the install keeps its old `PATH`.
+3. On macOS and Linux, check that `~/.local/bin` is on your `PATH`: run `echo $PATH`. Kepler adds it to `~/.zshrc` for zsh, or to `~/.profile` for other shells. If you use another shell, such as fish or bash with `~/.bashrc`, add `~/.local/bin` to `PATH` there yourself.
+4. On Windows, check that `%LOCALAPPDATA%\Programs\Kepler\bin` is in your user `PATH`.
+
+### The CLI helper says "Command name in use"
+
+A file named `kepler` already exists in `~/.local/bin`, and Kepler did not write it. Kepler does not overwrite it. Move or rename that file, then click **Install** again.
+
+### "Kepler's agent is not running"
+
+The CLI uses the agent the desktop app runs. This message means it could not reach it.
+
+1. Open the Kepler app and wait until the chat is ready, then run `kepler` again. The message suggests `kepler agent start`, which is for an agent installed without the app. With the app, open the app instead.
+2. Run `kepler agent status`. It should say `Runs it: the Kepler app` and `Running: yes`.
+3. If you set `KEPLER_HOME`, the CLI looks for the agent there. Unset it to use the app's folder, `~/.kepler`.
+
+In a script, this ends `kepler -p` with exit code 1.
+
+### The CLI asks me to sign in, or sign-in does not finish
+
+The CLI and the app share one sign-in. If the app is signed in, the CLI is too.
+
+1. Run `kepler login`. Your browser opens to sign in. If it does not, open the address the CLI prints.
+2. On a machine without a browser, sign in on another computer and paste the address the browser ended on into the CLI.
+3. If the CLI says "This Kepler agent is older and signs in through the Kepler app", the app is older than the CLI. Update the app, then sign in there.
+
+### The CLI and the app have different versions
+
+`kepler --version` prints the CLI's version. `kepler agent status` prints the app's agent version. They should match.
+
+1. After you update the app, open **Settings > Experiments > CLI helper** and click **Update**. The CLI does not update itself.
+2. If the app is older than the CLI, update the app first under **Settings > General > About**, then update the CLI helper.
+
+### `kepler -p` exits with code 3
+
+The reply finished, but Kepler wanted to change something and no one was there to approve it. Run it with `--mode observe` if it should only read, with `--mode yolo` where changes are safe, or run `kepler` and approve the action yourself. See [Approvals without you](/kepler/cli-scripting#approvals-without-you).
+
+### `/panes` does nothing
+
+The split view uses tmux. Install tmux, for example with `brew install tmux` or your package manager, and run `/panes` again.
+
 ## Logs and data
 
 Everything Kepler keeps lives in `~/.kepler` (on Windows, the equivalent under your user profile).

@@ -1,0 +1,187 @@
+---
+title: "Scripting with Kepler CLI"
+sidebarTitle: "CLI scripting"
+description: "Use kepler -p in scripts, pipes and cron jobs: what it prints, the json and stream-json output, how approvals work without you there, and the exit codes."
+keywords: ["kepler -p", "kepler exec", "kepler headless", "kepler stream-json", "kepler json output", "kepler exit codes", "kepler cron", "ai sre scripting"]
+"og:title": "Scripting with Kepler CLI"
+"og:description": "Kepler as a command in your scripts and pipes."
+---
+
+`kepler -p "<prompt>"` runs one prompt without the interface, prints the reply and exits. `kepler exec "<prompt>"` is the same command. Use it in shell scripts, pipes and scheduled jobs. Install the CLI first: see [Kepler CLI](/kepler/terminal#install).
+
+<Note>
+`kepler -p` uses the Kepler app's agent, like the rest of the CLI. It runs on a machine where the app is running and signed in, such as your laptop. A hosted CI runner has no Kepler app, so `kepler -p` cannot run there in this release.
+</Note>
+
+## Ask once
+
+```bash
+kepler -p "Why did web-1 restart?"
+```
+
+The folder you run it in is the chat's workspace, and each run starts a new chat unless you continue one. The chat shows in the app and in `kepler resume` afterwards, so you can open it and carry on.
+
+Text piped in is added after the prompt. With no prompt, the piped text is the prompt.
+
+```bash
+kubectl logs web-1 --since=1h | kepler -p "What does this log say?"
+kubectl get events -n web | kepler -p "Anything here I should worry about?"
+kepler -p < question.txt
+```
+
+Continue a chat to ask a follow-up with what Kepler already found:
+
+```bash
+kepler -p -c "And the other pods?"                       # the newest chat in this folder
+kepler -p -r <chat id> "Summarize what we found"         # a chat by its id
+```
+
+See [Commands and flags](/kepler/terminal#commands-and-flags) for every flag.
+
+## Approvals without you
+
+No one is there to answer, so Kepler cannot ask you. What happens depends on the chat's mode, which you set with `--mode`:
+
+| Mode | What happens |
+|---|---|
+| `observe` | Kepler only reads. Anything that changes something is refused, and nothing asks. Use this for checks and reports. |
+| `assist` | Anything that changes something would ask, so it is declined. Kepler is told why and goes on. The run exits with code 3. |
+| `yolo` | Kepler runs actions within your permission rules without asking. The always-blocked list still applies. |
+
+Without `--mode`, the chat keeps its mode, and a new chat starts in your default mode. A question Kepler would ask you is skipped, and Kepler goes on with its default. Declined actions and skipped questions are listed in the `json` output.
+
+When the command exits, nothing is left running or waiting on the agent: a run that did not finish is stopped. See [Postures](/kepler/postures) and [Permissions](/kepler/permissions).
+
+## Output
+
+`--output-format` takes `text`, `json` or `stream-json`. `--json` is the same as `--output-format json`.
+
+### text
+
+The default. stdout carries the reply and nothing else, so `kepler -p "…" > answer.md` leaves only the answer in the file. What Kepler is doing goes to stderr when stderr is a terminal, or always with `--verbose`. Declined actions and errors always go to stderr. There are no colours when the output is not a terminal or `NO_COLOR` is set.
+
+### json
+
+One object when the run ends:
+
+```json
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 2310,
+  "session_id": "0f3c…",
+  "result": "Two pods restarted.",
+  "permission_denials": [
+    { "tool_name": "run_command", "tool_use_id": "a1", "tool_input": { "command": "kubectl delete pod web-1" } }
+  ],
+  "questions_skipped": [],
+  "error": null,
+  "exit_code": 3
+}
+```
+
+| Field | What it holds |
+|---|---|
+| `subtype` | `success`, or `error_during_execution` when the run failed. |
+| `session_id` | The chat's id. Pass it to `-r` to continue the chat. |
+| `result` | The reply's text. |
+| `permission_denials` | Each action that was declined because no one could approve it. |
+| `questions_skipped` | Each question Kepler would have asked you. |
+| `error` | Why the run failed, or `null`. |
+| `exit_code` | The code the command exits with. |
+
+### stream-json
+
+One JSON object per line, as the run goes. stdout carries only these lines.
+
+```json
+{"type":"system","subtype":"init","session_id":"0f3c…","cwd":"/work/app","model":null,"mode":"observe"}
+{"type":"assistant","session_id":"0f3c…","message":{"role":"assistant","content":[{"type":"text","text":"Checking."}]}}
+{"type":"assistant","session_id":"0f3c…","message":{"role":"assistant","content":[{"type":"tool_use","id":"c1","name":"kubectl_get","input":{"kind":"pods"}}]}}
+{"type":"user","session_id":"0f3c…","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"c1","content":"web-1 CrashLoopBackOff"}]}}
+{"type":"system","subtype":"approval_declined","session_id":"0f3c…","tool_name":"run_command","tool_use_id":"a1","tool_input":{"command":"kubectl delete pod web-1"}}
+{"type":"system","subtype":"question_skipped","session_id":"0f3c…","tool_use_id":"q1","questions":[{"question":"Which pod?"}]}
+{"type":"system","subtype":"notice","session_id":"0f3c…","text":"…"}
+{"type":"result", …}
+```
+
+| Line | When it comes |
+|---|---|
+| `system` `init` | First. The chat's id, the folder, and the model and mode you passed (`null` when you passed none). |
+| `assistant` with `text` | Kepler's words. They arrive whole, when a tool call starts and when the run ends, not word by word. |
+| `assistant` with `tool_use` | Kepler calls a tool. |
+| `user` with `tool_result` | What the tool returned. |
+| `system` `approval_declined` | An action was declined because no one could approve it. |
+| `system` `question_skipped` | A question was skipped. |
+| `system` `notice` | A note from Kepler about the run. |
+| `system` `retry` | The model request is being retried. |
+| `result` | Last. The same object as `json`. |
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | The reply finished. |
+| `1` | The run failed, the agent stopped with an error, or the agent is not running. |
+| `2` | Usage error, such as an unknown output format. |
+| `3` | The reply finished, but an action was declined because no one was there to approve it. Rerun with `--mode yolo` where that is safe, or run `kepler` and approve it. |
+| `130` | Interrupted with `Ctrl+C`. The run is stopped on the agent. A `SIGTERM` exits `143`. |
+
+## Examples
+
+### Check before you deploy
+
+Ask a read-only question and stop the script on a failed run. `--mode observe` makes sure nothing changes.
+
+```bash
+#!/bin/sh
+cd ~/work/checkout || exit 1
+kubectl get pods -n web -o wide \
+  | kepler -p --mode observe "Is anything in web unhealthy right now? Answer OK on the first line if not." \
+  > /tmp/web-check.md
+status=$?
+if [ "$status" -ne 0 ]; then
+  echo "Kepler check failed with code $status" >&2
+  exit "$status"
+fi
+head -1 /tmp/web-check.md | grep -q '^OK' || { cat /tmp/web-check.md; exit 1; }
+```
+
+### A morning report from cron
+
+cron starts jobs with a short `PATH` in your home folder. Use the full path to `kepler` and change to the folder Kepler should work in. The app has to be running when the job runs, or the job exits with code 1.
+
+```bash
+# crontab -e
+0 9 * * 1-5  cd "$HOME/work/platform" && "$HOME/.local/bin/kepler" -p --mode observe "What restarted or failed in prod overnight?" > "$HOME/reports/$(date +\%F).md" 2>> "$HOME/reports/kepler.log"
+```
+
+An [automation](/kepler/automations) can do the same job without cron: Kepler runs it on a schedule and keeps each run, with its steps and result, in the app.
+
+### Read the result with jq
+
+```bash
+out=$(kepler -p --json --mode observe "List failing pods in web")
+echo "$out" | jq -r '.result'
+echo "$out" | jq -r '.session_id'            # continue it later with: kepler -r <id>
+echo "$out" | jq '.permission_denials | length'
+```
+
+### Follow a run as it goes
+
+```bash
+kepler -p --output-format stream-json "Why is checkout slow?" \
+  | jq -r 'select(.type == "assistant") | .message.content[] | select(.type == "tool_use") | "ran: \(.name)"'
+```
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Kepler CLI" icon="terminal" href="/kepler/terminal">
+    Install the CLI, and every command, key and slash command.
+  </Card>
+  <Card title="Automations" icon="clock" href="/kepler/automations">
+    Jobs Kepler runs on a schedule, a webhook or a command, without a script.
+  </Card>
+</CardGroup>

@@ -76,7 +76,11 @@ Findings a member pins land in the room where every other member can read them. 
 
 ### In Kepler CLI
 
-A war room works in Kepler CLI too: type `/room` and what is breaking. Members are listed under the input, one row each, with what waits for your OK. Press the down arrow to select one and **Enter** to open its chat. `/panes` puts each member in its own pane beside the lead, using tmux. See [Kepler CLI](/kepler/terminal#war-rooms).
+A war room works in Kepler CLI too: type `/room` and what is breaking. Members are listed under the input, one row each, with what each is doing, how long it has been at it, its tokens and what waits for your OK. Press the down arrow to select one, **Enter** to open its chat, `x` to stop it and `d` to remove it. `/panes` puts each member in its own pane beside the lead, using tmux. See [Kepler CLI](/kepler/terminal#war-rooms).
+
+### On any model
+
+A war room works on every model you can pick in Kepler, including OpenRouter, OpenAI and Gemini models. Each turn, every member gets the room's goal, its members and its log, and reports back to the lead.
 
 ## What to expect
 

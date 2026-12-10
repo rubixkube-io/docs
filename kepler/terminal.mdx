@@ -9,6 +9,11 @@ keywords: ["kepler cli", "kepler terminal", "ai sre cli", "kepler command line",
 
 Kepler CLI, the `kepler` command, brings Kepler into your terminal. It talks to the same agent the desktop app runs, so the chats, approvals, plans, modes and models are the same in both. Sign in once, in either. An approval you answer in one disappears from the other, and a chat you start in the terminal shows in the app's sidebar.
 
+<Frame>
+  <img src="/images/kepler/kepler-cli.png" alt="Kepler CLI 0.2.4 in a terminal. Asked to create a Terraform script that provisions an AWS EC2 instance to run Jenkins, Kepler checks the workspace for existing Terraform files, then asks to create jenkins-ec2/main.tf and shows the file as a diff for approval." />
+  <Caption>Kepler CLI asks before it writes a file, and shows the change as a diff.</Caption>
+</Frame>
+
 <Note>
 Kepler CLI needs the desktop app. The app runs Kepler's agent, and the CLI connects to it. Keep the app running while you use the CLI.
 </Note>

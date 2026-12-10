@@ -57,6 +57,10 @@ If you get as far as the chat landing, the install is good. The [Quickstart](/ke
 
 To confirm the version at any time, open **Settings > General > About**, or on macOS use **Kepler > About Kepler** in the menu bar.
 
+## Kepler CLI
+
+To use Kepler from any terminal, install the `kepler` command from **Settings > Experiments > CLI helper**. It uses this app's agent, so keep the app installed and running. See [Kepler CLI](/kepler/terminal).
+
 ## Updates
 
 Kepler checks for a new version on its own, every few hours while it is open. Nothing installs without a click.
@@ -109,7 +113,7 @@ Everything Kepler knows about you is in one folder in your home directory: `~/.k
 
 To remove Kepler completely, delete that folder after uninstalling the app. This is irreversible: memory, session history, and every rule you taught Kepler go with it. If you only want a fresh start on memory, use **Settings > Memory > Wipe memory** instead and keep the rest.
 
-If you installed the optional `kepler` command-line helper from **Settings > Experiments**, it lives on your `PATH` and is removed separately. Run `kepler help` to see whether it is present.
+If you installed Kepler CLI, the `kepler` command, remove it before you uninstall the app: open **Settings > Experiments > CLI helper** and click **Uninstall**. If the app is already gone, delete `~/.local/bin/kepler` and `~/.kepler/bin/kepler-cli` on macOS and Linux, or `%LOCALAPPDATA%\Programs\Kepler\bin` on Windows.
 
 ## Where to go next
 

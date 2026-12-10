@@ -199,6 +199,7 @@
             "pages": [
               "kepler/workspace",
               "kepler/terminal",
+              "kepler/cli-scripting",
               "kepler/remote-access",
               "kepler/postures",
               "kepler/permissions",

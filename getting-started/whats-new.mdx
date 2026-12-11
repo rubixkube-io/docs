@@ -6,7 +6,20 @@ tag: "New"
 
 Here's what changed recently, newest first, and why you'd care. Some features need a plan: where that's so, the entry says **Business and Enterprise**.
 
+## December 2026
+
+### Rubix CLI 0.1.5
+
+- **Notifications when Rubix needs you.** When Rubix asks for approval, asks a question, or stops on an error while your terminal is in the background, you get a desktop notification in iTerm2, Ghostty, WezTerm, kitty, foot and Warp. Other terminals ring the bell. `RUBIX_NOTIFY=0` turns notifications off. [Configuration](/cli/configuration#environment-variables).
+- **Progress on the tab.** Windows Terminal, Ghostty 1.2 and iTerm2 3.6.6 or newer show a progress mark on the tab while Rubix works, and show when it finishes or fails. [Chat in the terminal](/cli/usage).
+
 ## November 2026
+
+### Rubix CLI 0.1.4
+
+- **Full-screen chat.** Chat fills the terminal window. Scroll the conversation with the mouse wheel, PgUp and PgDn, and drag to select and copy text. Quitting leaves a clean prompt. Set `RUBIX_FULLSCREEN=0` to keep the chat in your terminal's scrollback instead. [Chat in the terminal](/cli/usage).
+- **Ctrl+L redraws the screen** when something else has written over it. [Commands](/cli/commands#keys-in-chat).
+- **`--json` everywhere.** `status`, every list and every record print JSON with `--json`. [Commands](/cli/commands).
 
 ### Slack
 

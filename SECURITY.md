@@ -84,7 +84,7 @@ We consider security research conducted in accordance with this policy to be:
 - **Access controls**: each member is an admin or a user. Each record belongs to one organization, and each request is scoped to it.
 - **Activity log**: Rubix's tool calls are recorded in **Settings > Activity**.
 - **Observer permissions**: the Kubernetes observer's `ClusterRole` can read Secrets, create `pods/exec`, and create and patch events. Its built-in tools only read. On a machine, the observer runs as root.
-- **Data region**: Google Cloud `us-central1`.
+- **Where it runs**: hosted on Google Cloud in the United States, or in your own environment on Enterprise.
 
 [Safety and control](https://docs.rubixkube.ai/concepts/guardrails) has the details.
 

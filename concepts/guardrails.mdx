@@ -130,7 +130,7 @@ RubixKube stores the following for your organization.
 
 Logs can contain whatever your applications write, so assume some application data reaches RubixKube unless your privacy rules hide it.
 
-Data is stored in Google Cloud `us-central1`. RubixKube runs as a hosted service, so an observer needs to reach the two endpoints above. There's no air-gapped option.
+On the hosted service, data is stored in Google Cloud in the United States, and an observer needs to reach the two endpoints above. On Enterprise, RubixKube can run in your own environment instead. To talk about where your data lives or what your setup needs, email [security@rubixkube.ai](mailto:security@rubixkube.ai).
 
 By default Rubix runs on Google's Gemini models through Vertex AI. What Rubix reads, including evidence and tool results, goes to the model. On Business and Enterprise, you can add your own provider in **Settings > Models**, and then that provider receives it. See [Models](/using/models).
 
@@ -175,11 +175,11 @@ For certifications, compliance questions or a security questionnaire, email [sec
   <Accordion title="Is the observer read-only?">
     Its built-in tools only read. Its Kubernetes permissions are wider: it can read Secrets, create `pods/exec`, and create and patch events. On a machine it runs as root. The sections above have the details.
   </Accordion>
-  <Accordion title="Can I run RubixKube in an air-gapped environment?">
-    No. Observers need outbound access to `api.rubixkube.ai:443` and `nats.rubixkube.ai:4222`. Private networks work as long as those two endpoints are reachable.
+  <Accordion title="Can I run RubixKube in my own environment?">
+    Yes, on Enterprise. Email [security@rubixkube.ai](mailto:security@rubixkube.ai) about what your setup needs. On the hosted service, observers need outbound access to `api.rubixkube.ai:443` and `nats.rubixkube.ai:4222`, and private networks work as long as those two endpoints are reachable.
   </Accordion>
   <Accordion title="Where is my data stored?">
-    In Google Cloud `us-central1`.
+    On the hosted service, in Google Cloud in the United States. On a self-hosted Enterprise install, in your own environment.
   </Accordion>
   <Accordion title="Is there a way to limit what the observer sees?">
     On Kubernetes, yes. Trim the manifest, use **Configuration > Privacy** to hide values, and use **Configuration > Ignore** to stop incidents for a namespace or workload.

@@ -49,40 +49,42 @@ Shortcuts below use `Cmd`. On Windows and Linux, use `Ctrl`.
   </Step>
 
   <Step title="Connect a model">
-    You land on the home screen. It greets you by name, lists what Kepler noticed on your machine, and says **Choose an AI to start**. Pick one there. Later, the model pill on the composer reads **Connect a model** whenever nothing usable is set up; click it, or type `/model`.
+    You land on the home screen. It greets you by name, lists what Kepler noticed on your machine, and says **Choose an AI to start**. Pick one there. Later, the model menu in the composer reads **Connect a model** whenever nothing is set up. Click it, or type `/model`.
 
     {/* SCREENSHOT: kepler/first-run-home.png : state: the first-run home screen after onboarding, greeting the operator by name, listing what Kepler noticed on the machine, with the hosted Kepler model and any detected providers offered */}
     <Frame>
-      <img src="/images/kepler/first-run-home.png" alt="The Kepler home screen after onboarding. It greets the operator by name and reports that memory is ready and that it noticed an SSH host, two clusters and gcloud. Below, the hosted Kepler model is offered alongside providers detected on the machine." />
+      <img src="/images/kepler/first-run-home.png" alt="The Kepler home screen after onboarding. It greets you by name and lists what it found, including two clusters and AWS Bedrock. Below, Choose an AI to start offers Kepler's own models, AWS Bedrock found on this machine, and signing in with OpenAI Codex." />
       <Caption>Kepler reports what it found on your machine, then lets you pick what to run on.</Caption>
     </Frame>
 
     You have two choices:
 
-    - **Hosted Kepler models.** Part of Pro and the 14-day Pro trial, no key needed. Pick **Gemini 4 Argon**, or **Gemini 4 Hydrogen** for faster answers.
+    - **Hosted Kepler models.** Part of Pro and the 14-day Pro trial, no key needed. New accounts start on **DeepSeek V4.1 Flash**. You can pick another, such as **Gemini 4 Argon**, at any time.
     - **Your own key.** Open **Settings > Models > Providers** and add a key for Anthropic, OpenAI, Google (Gemini API or Vertex AI), xAI, AWS Bedrock, OpenRouter, or an OpenAI-compatible endpoint. If you pay for ChatGPT, sign in with that plan under **OpenAI Codex**. Ollama shows up under **Found on this machine** if it is running.
 
-    {/* SCREENSHOT: kepler/model-picker.png : state: the model picker open over the composer, hosted Kepler models first, a BYO provider group below, the Reasoning slider and the Max mode toggle at the bottom */}
+    {/* SCREENSHOT: kepler/model-picker.png : state: the composer's model menu open, hosted models listed, Max mode at the foot, the Reasoning menu open beside the selected model */}
     <Frame>
-      <img src="/images/kepler/model-picker.png" alt="The Kepler model picker open over the composer. Hosted Kepler models are listed first under your Kepler plan, then a provider group from your own plan, then Google Vertex AI under your API key. Below the list sit a Reasoning slider and a Max mode toggle for this session." />
-      <Caption>Pick a model once. Kepler never switches models on its own after that.</Caption>
+      <img src="/images/kepler/model-picker.png" alt="The model menu open in the Kepler composer. It lists the hosted Kepler models, with Gemini 4 Argon selected and the Max mode switch below. Beside it, the Reasoning menu offers Auto, Low, Medium and High." />
+      <Caption>Pick the model, and how hard it thinks.</Caption>
     </Frame>
 
     <Note>
-    Keys you add stay on this machine, in your operating system's keychain. Kepler never uploads them. Whichever model you pick, Kepler keeps using it until you change it. It does not fall back to a different model when one fails. It retries the same one or tells you.
+    Keys you add stay on this machine, in your operating system's keychain. Kepler never uploads them. Kepler keeps using the model you pick until you change it. See [what happens when a model fails](/kepler/settings#models).
     </Note>
   </Step>
 
   <Step title="Open a workspace">
     Press `Cmd+O` and pick a folder, or type `/workspace add <path>` in the composer. Your infra repo or a folder with your manifests is a good first workspace.
 
-    Kepler can only read and edit files inside folders you have granted. It starts with your home folder as a default workspace. When a command reaches outside the granted folders, Kepler stops and asks, and you can allow it once, for this session, or add the folder to the workspace.
+    Kepler starts with your home folder as a workspace. The first time you use a folder, Kepler asks if you trust it, because a folder can bring its own instructions and tools. Choose **Trust folder** if it is yours or your team's.
+
+    In Observe and Assist, Kepler asks before it uses a folder outside the workspace. You can allow it once, for this session, or add the folder to the workspace.
 
     You do not need to hand over kubeconfigs or cloud credentials. Kepler uses whatever `kubectl`, `aws`, `gcloud`, and `ssh` already have on your machine.
   </Step>
 
   <Step title="Ask a read-only question">
-    New conversations start in **Observe**, the read-only posture. The chip on the composer shows it. Kepler will run reads (`kubectl get`, `kubectl logs`, `describe`, log greps) without asking, and will not run anything that writes.
+    New conversations start in **Observe**, the read-only mode. The composer shows which mode you are in. Kepler will run reads (`kubectl get`, `kubectl logs`, `describe`, log greps) without asking, and will not run anything that writes.
 
     Type something you would ask a colleague:
 
@@ -92,15 +94,15 @@ Shortcuts below use `Cmd`. On Windows and Linux, use `Ctrl`.
 
     What you will see, in order:
 
-    1. **The thinking orbit** while Kepler works out what to check.
+    1. **A small moving mark** while Kepler works out what to check.
     2. **The steps it ran**, folded under one line that says what they did. Expand it to see each command and its output, and read the raw text yourself.
     3. **A diagnosis with evidence.** Kepler quotes the lines it is relying on (an OOMKilled event, a missing secret, a bad image tag) so you can check its reasoning against what actually ran.
     4. **A suggested fix.** In Observe this is a proposal, not an action. Nothing changes until you say so.
 
-    {/* SCREENSHOT: kepler/observe-answer.png : state: an Observe reply to "Why is checkout crashlooping in prod?": a row per kubectl command, a "Not run" row for the patch Observe refused, then Finding, Evidence and the start of the remediation. Posture chip reads Observe. */}
+    {/* SCREENSHOT: kepler/observe-answer.png : state: an Observe reply to "Why is checkout crashlooping in prod, and can you fix it?": a row per kubectl command, a "Not run" row for the patch Observe refused, then the cause, Evidence and Fix */}
     <Frame>
-      <img src="/images/kepler/observe-answer.png" alt="Kepler's reply in Observe to why checkout is crashlooping in prod. A row for each kubectl command it ran, a Not run row for a configmap patch it was not allowed to run, then a Finding that the ConfigMap provides DATABASE_URI while checkout needs DATABASE_URL, an Evidence list quoting the pod log, and a safe remediation." />
-      <Caption>Observe is read-only. Every claim points at a command you can expand, and the one write Kepler wanted shows as Not run. The fix is proposed, not applied.</Caption>
+      <img src="/images/kepler/observe-answer.png" alt="Kepler's reply in Observe about checkout crashlooping in prod. A row for each kubectl command it ran, a Not run row for a configmap patch, then the cause: the ConfigMap has DATABASE_URI while checkout needs DATABASE_URL. An Evidence list quotes the pod log, and Fix shows the command. Kepler says it is in Observe, so it did not run it." />
+      <Caption>Observe is read-only. The one change Kepler wanted to make shows as Not run, and the fix is there for you to use.</Caption>
     </Frame>
 
     Try a few more while you are here:
@@ -117,11 +119,11 @@ Shortcuts below use `Cmd`. On Windows and Linux, use `Ctrl`.
     /plan bump the checkout memory limit to 1Gi and roll it out safely
     ```
 
-    `/plan` makes Kepler investigate and then write a reviewable plan with steps, blast radius, and rollback, and stop there.
+    `/plan` makes Kepler investigate and then write a plan with the steps, the risks and how to roll back. Nothing runs until you choose **Execute plan**.
   </Step>
 
   <Step title="Make one small change in Assist">
-    Press `Shift+Tab` to move the posture chip from **Observe** to **Assist**, or type `/mode assist`. Assist lets Kepler act, but it asks before every change.
+    Press `Shift+Tab` to switch from **Observe** to **Assist**, or type `/mode assist`. Assist lets Kepler act, but it asks before every change.
 
     Ask for something small and reversible:
 
@@ -129,22 +131,24 @@ Shortcuts below use `Cmd`. On Windows and Linux, use `Ctrl`.
     Add the label owner=payments to the checkout deployment in staging.
     ```
 
-    Kepler runs the reads it needs, then stops. An **approval dock** slides in above the composer showing the exact `kubectl` command it wants to run, and a preview where one is available. You have four choices:
+    Kepler runs the reads it needs, then stops. A card appears above the composer with the exact `kubectl` command it wants to run, and a preview where one is available. You have four choices:
 
     - **Run**: run this one command and continue. `Cmd+Enter` does the same.
     - **This session**: run it, and stop asking about `kubectl label` for the rest of this conversation. `Cmd+Shift+Enter` does the same.
-    - **Always**: run it, and allow `kubectl label` from now on in every conversation. This one saves a permanent rule, so use it only for verbs you are happy for Kepler to run unattended.
+    - **Always**: run it, and allow `kubectl label` from now on in every conversation. This one saves a permanent rule, so use it only for commands you are happy for Kepler to run without asking.
     - **Reject**: stop. Type a note first if you want to steer what Kepler tries next.
 
     {/* SCREENSHOT: kepler/approval-dock.png : state: the approval dock over the composer in Assist, showing a pending "kubectl label deployment checkout owner=payments" with a server dry-run preview and the four buttons Reject, Always, This session, Run. Posture chip reads Assist. */}
     <Frame>
-      <img src="/images/kepler/approval-dock.png" alt="The approval dock above the Kepler composer. It shows a pending kubectl label command, a server dry-run preview of its effect, and four buttons: Reject, Always, This session, and Run. The posture chip reads Assist." />
+      <img src="/images/kepler/approval-dock.png" alt="The approval dock above the Kepler composer. It shows a pending kubectl label command, a server dry-run preview of its effect, and four buttons: Reject, Always, This session, and Run. The mode is Assist." />
       <Caption>In Assist, every write pauses here. You see the exact command, and a dry run of what it would do, before it runs.</Caption>
     </Frame>
 
     Click **Run**. Kepler applies the label, verifies it with a read, and reports back.
 
-    Approvals come in three lifetimes: this once, for the rest of the session, or from now on. Which ones the dock offers depends on what is pending. A command outside your workspace folders can be added to the workspace for good, and a command Kepler has never seen gets its own card with **Trust as read-only**, which saves a rule that applies everywhere. Rules live in **Settings > Permissions**. Delete, scale, restart, and `rm -rf` are never offered in any posture.
+    The choices you see depend on what Kepler wants to do. A command Kepler does not recognise gets its own card with **Trust as read-only**. You can review everything you have allowed in **Settings > Permissions**.
+
+    Scaling and restarting ask you first in Assist and Yolo. Commands that delete, such as `kubectl delete` and `rm -rf`, never run in any mode. See [Permissions](/kepler/permissions).
   </Step>
 </Steps>
 
@@ -152,12 +156,15 @@ Shortcuts below use `Cmd`. On Windows and Linux, use `Ctrl`.
 
 | Action | Shortcut or command |
 |---|---|
-| Cycle posture (Observe, Assist, Yolo) | `Shift+Tab` or `/mode <observe\|assist\|yolo>` |
-| Open a workspace folder | `Cmd+O` or `/workspace add <dir>` |
-| Terminal panel | `Cmd+J` |
-| Browser panel | `Cmd+B` |
-| Editor and file tree | `Cmd+E` |
-| Memory panel | `Cmd+M` |
+| Change the mode (Observe, Assist, Yolo) | `Shift+Tab` or `/mode <observe\|assist\|yolo>` |
+| Open a workspace folder | `Cmd+O` |
+| Give Kepler another folder | `/workspace add <dir>` |
+| Open a new pane beside this one | `Cmd+D` |
+| New tab | `Cmd+T` |
+| Terminal | `Cmd+J` |
+| Browser | `Cmd+B` |
+| Explorer (files and editor) | `Cmd+E` |
+| Memory | `Cmd+M` |
 | Search sessions and more | `Cmd+K` |
 | Toggle the sidebar | `Cmd+\` |
 | Settings | `Cmd+,` or `/settings` |
@@ -175,10 +182,10 @@ Shortcuts below use `Cmd`. On Windows and Linux, use `Ctrl`.
     Observe, Assist, and Yolo in detail, and when to use each.
   </Card>
   <Card title="The workspace" icon="table-columns" href="/kepler/workspace">
-    Panels, center stage, and how you and Kepler share the terminal and browser.
+    Panes, tabs, the terminal, the browser and your files.
   </Card>
   <Card title="Permissions" icon="lock" href="/kepler/permissions">
-    Per-tool switches, command rules, and the always-blocked list.
+    What Kepler may do, what always asks, and what it never runs.
   </Card>
   <Card title="Commands" icon="slash" href="/kepler/commands">
     Every slash command, from `/investigate` to `/handoff`.

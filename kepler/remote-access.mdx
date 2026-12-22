@@ -18,7 +18,11 @@ Kepler works on your own machine until you tell it otherwise. Turn on **Remote a
   poster="/images/kepler/remote-access-poster.png"
 ></video>
 
-Turn it on in Settings, pick a machine beside Send, ask a question. The tool row says where it ran.
+Turn it on in Settings, pick a machine beside Send, ask a question. Each step says where it ran. The video was recorded on an earlier version, so the window looks a little different.
+
+<Note>
+Remote access is part of Pro and the 14-day Pro trial.
+</Note>
 
 ## Turn it on
 
@@ -38,10 +42,10 @@ This tutorial (1:10) shows the Feed's reports, then a session on a saved machine
 
 ## Pick where a thread works
 
-A machine control sits beside **Send** in the composer. It reads **This Mac** (or **This PC**) until you choose otherwise, and takes colour when the work is remote. Click it, or type `/connect <name>`, and pick from the list:
+A machine control sits beside **Send** in the composer. It reads **This Mac** (**This PC** on Windows, **This machine** on Linux) until you choose otherwise, and takes colour when the work is remote. Click it, or type `/connect <name>`, and pick from the list:
 
-- **Ready now** at the top: your own machine, and anything already connected.
-- **Everything Kepler knows** below: hosts from your SSH config, cloud VMs, Teleport nodes and sandboxes. Type to search. Press `Enter` on one that is not connected and Kepler connects it and moves the thread there in one step.
+- **Your own machine, and anything already connected**, at the top.
+- **Every other machine Kepler knows**, below: hosts from your SSH config, cloud VMs, Teleport nodes and sandboxes. Type to search. Press `Enter` on one that is not connected and Kepler connects it and moves the thread there in one step.
 - **A host it has never heard of**: type `user@host` and press `Enter`. Kepler connects to it as a new host.
 
 ```
@@ -57,7 +61,7 @@ While it connects the control reads **Connecting to pi5.local**. A machine's sta
 The thread's machine is per conversation. Pick one in a thread and other threads stay where they were. **New threads start on** in **Settings > Remote access** sets the starting point for new ones.
 
 <Note>
-The choice covers the shell and the files. Memory, the browser panel and your integrations stay where they are: they are Kepler's own surfaces, not the machine's.
+The choice covers the shell and the files. Memory, the browser and your integrations stay on your own computer. An [agent session](/kepler/agent-sessions) always works on this computer, so it has no machine control.
 </Note>
 
 ## What you see once it is there
@@ -78,9 +82,9 @@ Disk is filling on this box. What is taking the space?
 
 Each tool row carries **on pi5.local** at its edge. The **This thread** panel, from the indicator at the top right of the conversation, lists the machines this thread may reach under **Can reach**. Expand any row to read the raw output, as always.
 
-Operator shell mode follows the thread too. Type `!` at the start of the composer and the command runs on the thread's machine, with the machine named in the prompt. The machine control stays available in shell mode, so you can switch hosts without leaving it.
+Commands you run yourself follow the thread too. Type `!` in an empty composer and the command runs on the thread's machine, with the machine named in the prompt.
 
-From the picker, a connected host has two more actions: **open a terminal there**, which gives you a shell on the host in the Terminal panel, and **Disconnect**. Disconnect works for any machine, a sandbox included, and brings the thread back to your own machine.
+From the list, a connected host has two more actions: **Open a terminal there**, which gives you a shell on the host in a terminal pane, and **Disconnect**. Disconnect works for any machine, a sandbox included, and brings the thread back to your own machine.
 
 ## The cards that ask you
 
@@ -92,7 +96,7 @@ Three approval cards belong to remote work. They dock above the composer like ev
 | **Wants to use another machine** | The machine is connected, but this thread has never used it. The card names both machines and Kepler's reason. | **Allow in this thread** lasts for this thread only. Another thread asks again. |
 | **Reads credentials** | Kepler wants to read a key, a token, a kubeconfig or a `.env` file, wherever it is. | Governed by the **Reading credentials** limit on the machine and the Secrets switch in Permissions. |
 
-Posture still applies on the other machine. Observe runs no write there, Assist asks before each change, and the [always-blocked list](/kepler/permissions#always-blocked) never runs anywhere.
+Posture still applies on the other machine. Observe changes nothing there, Assist asks before each change, scale and restart ask in Assist and Yolo, and the [always-blocked list](/kepler/permissions#always-blocked) never runs anywhere.
 
 ## Limits on a machine
 
@@ -167,7 +171,7 @@ Each one is listed under **Running** in the conversation's **This thread** panel
 
 ## Sandboxes
 
-A Docker sandbox is a machine like any other in this list, with two differences: a stopped one is started from here with **Start** rather than connected, and it has no login to disconnect from. Use one when you want Kepler to try something with nothing at stake.
+A Docker sandbox is a machine like any other in this list, with two differences: a stopped one is started from here with **Start** rather than connected, and it has no login. The list shows it as **Running**, **Stopped** or **Unavailable**. Use one when you want Kepler to try something with nothing at stake.
 
 ## Where to go next
 
@@ -179,7 +183,7 @@ A Docker sandbox is a machine like any other in this list, with two differences:
     Observe, Assist and Yolo, on this machine and any other.
   </Card>
   <Card title="The workspace" icon="table-columns" href="/kepler/workspace">
-    The composer, the Terminal panel and the This thread panel.
+    The composer, terminal panes and This thread.
   </Card>
   <Card title="Troubleshooting" icon="wrench" href="/kepler/troubleshooting#kepler-cannot-connect-to-a-machine">
     When a machine will not connect.

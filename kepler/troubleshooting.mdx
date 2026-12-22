@@ -24,7 +24,7 @@ Each heading below is the problem as you would describe it. Fixes are in the ord
 2. Check that the model you picked belongs to the provider whose key you added. The picker on the composer shows the provider next to each model.
 3. For a self-hosted or OpenAI-compatible endpoint, confirm the base URL is reachable from this machine and includes the right path.
 4. For hosted Kepler models, use the refresh control on the Kepler provider row to renew your key with the gateway.
-5. Kepler never switches to a different model on its own. If a call fails it retries the same model, then tells you. Pick another model from the composer if a provider is down.
+5. On your own key, Kepler does not switch to a different model when a call fails. It retries the same model, then tells you. If your provider is down, pick another model in the composer.
 
 ## OpenRouter fails with "requires more credits, or fewer max_tokens"
 
@@ -92,54 +92,64 @@ See [Topology](/kepler/topology#when-a-source-fails).
 
 ## Kepler says it cannot tell whether a command is safe
 
-This is the unknown-command card. Kepler met a program it does not recognise and stopped rather than guess.
+Kepler met a command it does not recognise and stopped to ask you. This happens in Observe and Assist. In Yolo, Kepler runs the command.
 
 1. If you know the command only reads, choose **Trust as read-only**. Kepler writes a permanent rule and will not ask about that command again.
-2. If you want it to run just this once, choose **Run once**. Nothing is saved. This option appears in every posture, but never for a watcher or an automation.
-3. Otherwise choose **Don't run**, and run the command yourself in the terminal panel. Click it in the scrollback afterwards to send the output into the chat.
+2. If you want it to run just this once, choose **Run once**. Nothing is saved. A watcher or an automation never gets this option.
+3. Otherwise choose **Don't run**, and run the command yourself in a terminal. Then click the dot beside it and choose **Add to chat** to send Kepler the output.
 
 Rules you have made are listed in **Settings > Permissions**. See [Permissions](/kepler/permissions).
 
 ## Kepler refused a command as always blocked
 
-Some actions are blocked in every posture and by every rule: deleting, scaling, draining, restarting rollouts, `rm -rf`, and cloud delete, terminate or stop commands. No setting unlocks them. This is by design.
+Some commands are blocked in every mode: deleting, draining, undoing a rollout, `rm -rf`, and cloud delete, terminate or stop commands. No setting unlocks them. This is by design.
 
-1. Run the command yourself in the terminal panel (`Cmd+J`). Kepler can still read the result.
+Scaling and restarting are not on this list. In Observe Kepler refuses them, like any other change. Switch to Assist, and Kepler asks you first.
+
+1. Run the command yourself in a terminal (`Cmd+J`), then use **Add to chat** to show Kepler the result.
 2. If you want Kepler's help up to that point, ask it for the exact command and the checks to run before and after. It will write those out for you.
 
 The full list is in [Permissions](/kepler/permissions#always-blocked).
 
 ## Kepler cannot see a folder or file
 
-Kepler only reaches folders you have granted, and each workspace carries its own list.
+Each workspace has its own list of folders, and Kepler asks before it goes outside them.
 
-1. Run `/workspace add <path>` or press `Cmd+O` and pick the folder.
-2. Check you are in the right workspace. The active workspace is highlighted in the sidebar, and the granted folders are listed under it.
-3. Very large files open read-only in the editor. Ask Kepler to search or read a range instead of the whole file.
+1. Type `/workspace add <path>` to give Kepler the folder, or press `Cmd+O` to open it as its own workspace.
+2. Check which workspace the session works in. The composer shows its name, and **Can reach** in **This thread** lists the folders.
+3. Very large files open read-only in the explorer. Ask Kepler to search or read a part instead of the whole file.
 
-## Split does nothing, or says there is not enough room
+## Kepler says a folder is not trusted
 
-Each pane needs room for its text to stay readable, so Kepler refuses a split that would make panes too narrow. It shows **Not enough room for another pane** for a moment.
+Kepler starts a session in a folder only after you say you trust it. If you chose **Don't trust**, the composer says so.
 
-1. Close any side panel, such as the Feed, Topology, the Terminal or the Browser, with the **×** in its header.
+Click **Trust folder** beside the message to allow it, or pick another workspace. See [Trust a folder](/kepler/workspace#trust-a-folder).
+
+## A new pane opened in another tab
+
+Kepler does this when the tab has no room for another pane, and says **Opened in a new tab for more room**.
+
+1. Close a pane you no longer need, with the **×** in its header.
 2. Make the window wider, or full screen.
-3. Split again with `Cmd+D`, or **View > Split Right** in the menu bar.
-4. A war room cannot be split. Open a regular session in its own tab and split that one.
+3. Drag the pane's session from the sidebar back onto the first tab.
+
+If your other panes disappeared, one pane may be zoomed. Press `Cmd+Option+Enter` to bring them back. A narrow window also shows one pane at a time. Make it wider to see them all.
 
 `Cmd+1` to `Cmd+9` only pick tabs that exist. Open a second tab first, with `Cmd+T` or by right-clicking a session and choosing **Open in new tab**.
 
-## The terminal or browser panel is blank
+## The terminal or browser is blank
 
-1. Toggle the panel closed and open again with `Cmd+J` (terminal) or `Cmd+B` (browser).
-2. Double-click the panel header to bring it to center stage, then press `Esc`. The panel redraws on the way.
+1. Close the pane and open it again with `Cmd+J` (terminal) or `Cmd+B` (browser).
+2. Double-click the pane's header to zoom it, then double-click again. The pane redraws.
 3. If Kepler can't reach your own browser, open **Settings > Browser** and check that **Kepler for Chrome** shows **Connected**. If it doesn't, press **Set up**. Your browser has to be running.
 4. Relaunch Kepler.
 
 ## Memory seems stale or wrong
 
-1. Open the Memory panel (`Cmd+M`) and look at the Pages tab. If the fact is there but not being used, run **Reindex** in **Settings > Memory**.
-2. If the fact is wrong, edit the page. Kepler reads the corrected version on the next turn.
-3. If you told Kepler something in an incognito session, it was not saved. That is what incognito is for. Say it again in a normal session.
+1. If a fact is wrong, tell Kepler what is right. It updates its memory.
+2. For a wrong preference, edit `~/.kepler/pref.md`. For a wrong fact about you, edit `~/.kepler/user.md`.
+3. If your old memory pages are missing, open Memory (`Cmd+M`), go to **Artifacts** and choose **Migrate to Artifacts**.
+4. If you told Kepler something in an incognito session, it was not saved. That is what incognito is for. Say it again in a normal session.
 
 See [Memory](/kepler/memory#troubleshoot-memory).
 
@@ -148,13 +158,21 @@ See [Memory](/kepler/memory#troubleshoot-memory).
 1. Open **Settings > Watchers**. A watcher that is running shows its check count climbing. If the count is zero, the check itself is failing. Open the watcher for the last error.
 2. Watchers can only run read-only commands. If the check Kepler wrote needs something that is not read-only, the watcher will not run it. Ask Kepler to rephrase the check.
 3. A watcher belongs to the session that set it and wakes that session. Open that session to see the wake card.
-4. Kepler must be running for watchers to check. Under **Settings > General > While you are away**, switch off **Kepler stops when you close the window** so watchers keep running with the window closed. On macOS, also allow Kepler under **System Settings > General > Login Items > Allow in the Background**.
+4. Kepler must be running for watchers to check. If **Settings > General > While you are away** says **Kepler stops when you close the window**, press **Turn back on**. On macOS, also allow Kepler under **System Settings > General > Login Items > Allow in the Background**.
+
+## A hook stopped running before shell commands
+
+Since 0.2.5, Kepler runs shell commands through one tool called `bash`. A hook that matches `run_command` or `run_read` no longer runs. Change its matcher to `Bash`. See [Hooks](/kepler/hooks#tool-names).
+
+## Kepler says something is part of Pro
+
+War rooms, automations, the Feed, topology, remote access, channels, new artifacts and hosted models need Pro or the 14-day trial. When a trial or plan ends, Kepler pauses your automations, channels and any watchers past the third. It deletes nothing, and turns back on what it paused when you upgrade. See [Plan & Usage](/kepler/settings#what-each-plan-includes).
 
 ## Kepler cannot connect to a machine
 
 1. Open the machine control beside Send. A failed connection is noted at the top of the list with the reason, and a **Sign in** shortcut when a cloud or Teleport session has expired.
 2. If the host asks for a password, a passphrase or a code, the login is waiting in a terminal tab. Finish it there and the thread moves across on its own.
-3. Try the same login in the Terminal panel yourself. Kepler runs the command you would run, with your config and keys, so if `ssh host` does not work for you it will not work for Kepler.
+3. Try the same login yourself in a terminal. Kepler runs the command you would run, with your config and keys, so if `ssh host` does not work for you it will not work for Kepler.
 4. A stopped cloud VM is started from its cloud console, not from Kepler. A stopped sandbox has a **Start** button in its row.
 5. If the machine is missing from the list, check **Settings > Topology** for the source it should come from, or add it with **Save a machine**.
 

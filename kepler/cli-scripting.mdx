@@ -46,7 +46,7 @@ No one is there to answer, so Kepler cannot ask you. What happens depends on the
 |---|---|
 | `observe` | Kepler only reads. Anything that changes something is refused, and nothing asks. Use this for checks and reports. |
 | `assist` | Anything that changes something would ask, so it is declined. Kepler is told why and goes on. The run exits with code 3. |
-| `yolo` | Kepler runs actions within your permission rules without asking. The always-blocked list still applies. |
+| `yolo` | Kepler runs actions within your permission rules without asking. Scaling, restarting and reading credentials still ask, so they are declined and the run exits with code 3. The always-blocked list still applies. |
 
 Without `--mode`, the chat keeps its mode, and a new chat starts in your default mode. A question Kepler would ask you is skipped, and Kepler goes on with its default. Declined actions and skipped questions are listed in the `json` output.
 
@@ -73,7 +73,7 @@ One object when the run ends:
   "session_id": "0f3c…",
   "result": "Two pods restarted.",
   "permission_denials": [
-    { "tool_name": "run_command", "tool_use_id": "a1", "tool_input": { "command": "kubectl delete pod web-1" } }
+    { "tool_name": "bash", "tool_use_id": "a1", "tool_input": { "command": "kubectl rollout restart deploy/web" } }
   ],
   "questions_skipped": [],
   "error": null,
@@ -100,7 +100,7 @@ One JSON object per line, as the run goes. stdout carries only these lines.
 {"type":"assistant","session_id":"0f3c…","message":{"role":"assistant","content":[{"type":"text","text":"Checking."}]}}
 {"type":"assistant","session_id":"0f3c…","message":{"role":"assistant","content":[{"type":"tool_use","id":"c1","name":"kubectl_get","input":{"kind":"pods"}}]}}
 {"type":"user","session_id":"0f3c…","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"c1","content":"web-1 CrashLoopBackOff"}]}}
-{"type":"system","subtype":"approval_declined","session_id":"0f3c…","tool_name":"run_command","tool_use_id":"a1","tool_input":{"command":"kubectl delete pod web-1"}}
+{"type":"system","subtype":"approval_declined","session_id":"0f3c…","tool_name":"bash","tool_use_id":"a1","tool_input":{"command":"kubectl rollout restart deploy/web"}}
 {"type":"system","subtype":"question_skipped","session_id":"0f3c…","tool_use_id":"q1","questions":[{"question":"Which pod?"}]}
 {"type":"system","subtype":"notice","session_id":"0f3c…","text":"…"}
 {"type":"result", …}
@@ -125,7 +125,7 @@ One JSON object per line, as the run goes. stdout carries only these lines.
 | `0` | The reply finished. |
 | `1` | The run failed, the agent stopped with an error, or the agent is not running. |
 | `2` | Usage error, such as an unknown output format. |
-| `3` | The reply finished, but an action was declined because no one was there to approve it. Rerun with `--mode yolo` where that is safe, or run `kepler` and approve it. |
+| `3` | The reply finished, but an action was declined because no one was there to approve it. Run `kepler` and approve it, or rerun with `--mode yolo` where that is safe. Yolo still declines a scale, a restart or a credentials read. |
 | `130` | Interrupted with `Ctrl+C`. The run is stopped on the agent. A `SIGTERM` exits `143`. |
 
 ## Examples

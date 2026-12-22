@@ -7,7 +7,9 @@ keywords: ["kepler watchers", "ai monitoring rollout", "keep an eye on deploymen
 "og:description": "Kepler keeps an eye on something and wakes when it changes."
 ---
 
-A watcher is a read-only check that Kepler runs in the background on a schedule. It costs nothing while nothing changes. When it fires, Kepler wakes the session that set it, looks into what happened, and comes back with a suggestion. Nothing is changed without you.
+A watcher is a read-only check that Kepler runs in the background on a schedule. It costs nothing while nothing changes. When it fires, Kepler wakes the session that set it, looks into what happened, and comes back with a suggestion.
+
+Free includes 3 watchers at a time. Pro and the 14-day Pro trial have no limit.
 
 ## Arm a watcher
 
@@ -27,25 +29,23 @@ Tell me when the cert-manager job in the infra namespace finishes, and whether i
 
 Kepler turns the request into a check it can run without writing anything, confirms what it will watch and how often, and arms it. The watcher is listed under **Watching** in the session's **This thread** panel, opened from the indicator at the top right of the conversation, with a stop control beside it.
 
-{/* TODO(screenshot) kepler/watcher-armed.png : state: a session with one watcher armed, the This thread panel open, showing the watcher's goal under Watching with the stop control
+{/* SCREENSHOT: kepler/watcher-armed.png : state: a session with one watcher running, This thread open, the watcher listed under Watching with the stop control */}
 <Frame>
-  <img src="/images/kepler/watcher-armed.png" alt="A Kepler session with a watcher armed: the This thread panel reads Watching, shows the goal 'checkout rollout, any pod unhealthy', and offers a stop control." />
-  <Caption>Watchers armed in a conversation are listed under Watching. Each one belongs to the session that set it.</Caption>
+  <img src="/images/kepler/watcher-armed.png" alt="A Kepler session asked to say when checkout is ready again. Kepler replies that it checks every 30 seconds for up to 2 hours. In This thread, Watching lists Checkout is ready in prod, every 30s, never fired, with a button to stop it." />
+  <Caption>Watchers set in a conversation are listed under Watching. Each one belongs to the session that set it.</Caption>
 </Frame>
-*/}
 
 ## When it fires
 
-The session wakes. A card appears in the thread saying what the watcher saw, and Kepler follows it with a short investigation and a suggestion: what changed, what it likely means, what you might do next. If you have a channel connected and you are away from your desk, the alert can reach your phone too. See [Chat from your phone](/kepler/channels).
+The session wakes. A card appears in the thread saying what the watcher saw, and Kepler follows it with a short investigation and a suggestion: what changed, what it likely means, what you might do next. If you are away from your desk and have a channel connected, the alert can reach your phone too. Turn on **Let watchers reach me** under **Settings > General > While you are away**. See [Chat from your phone](/kepler/channels).
 
-{/* TODO(screenshot) kepler/watcher-fired.png : state: a thread showing a watcher wake card followed by Kepler's short investigation and suggestion
+{/* SCREENSHOT: kepler/watcher-fired.png : state: the same session after the watcher fired, with the Kepler noticed line and Kepler's reply */}
 <Frame>
-  <img src="/images/kepler/watcher-fired.png" alt="A Kepler thread after a watcher fired: a card reporting that two checkout pods went NotReady, followed by Kepler's investigation and a suggested next step." />
-  <Caption>A fired watcher wakes the thread. Kepler investigates and suggests, and waits for you before acting.</Caption>
+  <img src="/images/kepler/watcher-fired.png" alt="The same Kepler session after the watcher fired. A line reads Kepler noticed, with what the check found, and Kepler reports that checkout is ready again with both pods up." />
+  <Caption>When a watcher fires, Kepler says what it noticed and what it means.</Caption>
 </Frame>
-*/}
 
-Because the watcher woke the session on its own, Kepler stays on the safe side. It reads and reports. Anything it proposes follows the session's posture, so in Observe and Assist nothing changes without your approval.
+Because the watcher woke the session on its own, Kepler stays on the safe side. It reads and reports, and leaves any change for you to decide.
 
 ## Watchers are read-only, always
 
@@ -58,7 +58,7 @@ Most watchers compare plain output: a pod is not Ready, a number crosses a line,
 - **With a [decision model](/kepler/decision-model) picked**, the watcher asks it. Each check takes about a second and spends no tokens, so the watcher can check as often as it runs. It wakes you only on a yes the model is sure of.
 - **Without one**, the watcher uses your worker model, with a token budget for each watcher and a minimum time between checks.
 
-Either way, output that has not changed since the last check is not judged again, and long output is read in full, page by page. A check that fails is skipped and tried again on the next tick. Kepler never switches to another model.
+Either way, output that has not changed since the last check is not judged again, and long output is read in full, page by page. A check that fails is skipped and tried again next time.
 
 ## See and stop watchers
 
@@ -87,7 +87,7 @@ What are you watching right now?
 
 ## Limits worth knowing
 
-- Kepler has to be running for watchers to check. Under **Settings > General > While you are away**, switch off **Kepler stops when you close the window** so watchers keep going with the window closed. On macOS, allow Kepler under **System Settings > General > Login Items > Allow in the Background**.
+- Kepler has to be running for watchers to check. If **Settings > General > While you are away** says **Kepler stops when you close the window**, press **Turn back on** so watchers keep going with the window closed. On macOS, allow Kepler under **System Settings > General > Login Items > Allow in the Background**.
 - On Windows in this release, Kepler does not run in the background, so watchers pause when the window is closed.
 - A watcher belongs to the session that set it and wakes that session. Open that session to see the card.
 

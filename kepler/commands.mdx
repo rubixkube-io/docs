@@ -26,7 +26,7 @@ Commands come in two kinds. Some **expand into a prompt**: `/triage checkout` be
 | `/plan` | `<task>` | Investigates read-only and writes a reviewable plan. Nothing runs until you approve the plan. |
 | `/init` | | Scans the workspace and drafts a `kepler.md` with conventions worth keeping. |
 | `/command` | `<description>` | Creates a new slash command from a description. See [Custom commands](#custom-commands). |
-| `/agent` | `<description>` | Creates a read-only specialist agent you can delegate to later. |
+| `/agent` | `<description>` | Creates a specialist agent you can give work to later. See [Extend Kepler](/kepler/extend). |
 | `/hook` | `<what should happen, and when>` | Drafts a hook: your own check at a moment in Kepler's work. Nothing is saved until you confirm the card. See [Hooks](/kepler/hooks). |
 | `/plugins` | `<what you need>` | Finds, installs and manages plugins and marketplaces. Bare `/plugins` lists what is installed. See [Plugins](/kepler/plugins). |
 | `/channels` | `<a platform to add>` | Lists your chat channels, or adds one for a new platform. See [Channels](/kepler/channels#add-a-channel). |
@@ -113,25 +113,27 @@ Skills also appear in the `/` menu, marked **Skill**. A skill is not a request, 
 
 Skills live in `~/.kepler/skills/<name>/SKILL.md` for every workspace, or `<workspace>/.kepler/skills/<name>/SKILL.md` for one. Drop a folder there, or manage them under **Settings > Customize**. Skill folders made for other agents, such as Claude Code, work as they are. See [Extend Kepler](/kepler/extend) for writing one.
 
+An MCP server can bring skills too. They are off until you turn them on, and then show in the menu with the server's name in front, such as `/mcp:linear:triage-issue`.
+
 ## Keyboard shortcuts
 
 macOS shortcuts use `Cmd`. On Windows and Linux use `Ctrl` in its place, except where the table says otherwise.
 
-### Window and panels
+### Window
 
 | Shortcut | Action |
 |---|---|
 | `Cmd+N` | New session |
+| `Cmd+Shift+N` | In a new, empty session: make it incognito |
 | `Cmd+O` | Open a workspace folder |
 | `Cmd+K` | Search sessions, messages, workspaces and settings |
 | `Cmd+\` | Show or hide the sidebar |
-| `Cmd+J` | Show or hide the Terminal |
-| `Cmd+B` | Show or hide the Browser |
-| `Cmd+E` | Show or hide the Editor |
-| `Cmd+M` | Show or hide Memory |
+| `Cmd+J` | Open or close a terminal beside this pane |
+| `Cmd+B` | Open or close the browser beside this pane |
+| `Cmd+E` | Open or close the explorer beside this pane |
+| `Cmd+M` | Open or close Memory beside this pane |
 | `Cmd+,` | Open Settings |
 | `Cmd+/` | Show every keyboard shortcut |
-| `Esc` | Return a center-staged panel to the side |
 | `Cmd+=` / `Cmd+-` | Zoom the interface in or out |
 | `Cmd+0` | Reset zoom |
 
@@ -142,10 +144,10 @@ macOS shortcuts use `Cmd`. On Windows and Linux use `Ctrl` in its place, except 
 | `Cmd+T` | New tab |
 | `Cmd+1` to `Cmd+9` | Pick a tab |
 | `Cmd+Shift+[` / `Cmd+Shift+]` | Previous or next tab |
-| `Cmd+W` | Close the focused pane, or the tab when it has one pane |
-| `Cmd+D` | Split the pane to the right |
-| `Cmd+Shift+D` | Split the pane below |
-| `Cmd+[` / `Cmd+]` | Previous or next pane |
+| `Cmd+W` | Close Settings or a window open over the chat, then the pane you are in, then the tab |
+| `Cmd+D` | Open a new pane to the right. In a terminal, it opens another terminal. |
+| `Cmd+Shift+D` | Open a new pane below |
+| `Cmd+[` / `Cmd+]` | Back or forward through the panes you used |
 | `Cmd+Option` + arrow key | Move to the pane in that direction |
 | `Cmd+Option+Enter` | Zoom the focused pane, and back |
 | `Cmd+Option+=` | Even out the panes |
@@ -158,10 +160,10 @@ On Windows and Linux, use `Ctrl` for `Cmd` and `Alt` for `Option`. See [Tabs and
 |---|---|
 | `Enter` | Send |
 | `Shift+Enter` | New line |
-| `Shift+Tab` | Cycle posture: Observe, Assist, Yolo |
+| `Shift+Tab` | Change the mode: Observe, Assist, Yolo |
 | `/` | Open the command menu |
 | `@` | Attach context: a file or folder, another chat, a browser tab, a terminal, or a service, incident, runbook or watcher Kepler knows |
-| `!` at the start of an empty line | Operator shell mode. Run a command yourself and Kepler reads the output. |
+| `!` in an empty composer | Run a command yourself. Kepler reads the output with your next message. |
 | `Tab` on an empty composer | Accept the suggested prompt |
 | `Esc` | Stop the running turn, cancel an edit, or leave shell mode |
 | Any letter, anywhere in the window | Focuses the composer and starts typing |
@@ -171,10 +173,10 @@ On Windows and Linux, use `Ctrl` for `Cmd` and `Alt` for `Option`. See [Tabs and
 | Shortcut | Action |
 |---|---|
 | `Cmd+Enter` | Run the pending command once |
-| `Cmd+Shift+Enter` | **This session**: allow the command's prefix for this conversation, or trust an unrecognised command as read-only |
+| `Cmd+Shift+Enter` | **This session**: allow this kind of command for the rest of the conversation |
 | `Esc` | Reject |
 
-### Terminal panel
+### Terminal
 
 | macOS | Windows and Linux | Action |
 |---|---|---|
@@ -193,7 +195,7 @@ Plain `Ctrl+C` in the terminal goes to the running program, as it does in any sh
     What /mode changes and what each posture asks you about.
   </Card>
   <Card title="The workspace" icon="window" href="/kepler/workspace">
-    The panels these shortcuts open.
+    Panes, tabs and everything these shortcuts open.
   </Card>
   <Card title="Workflows" icon="diagram-project" href="/kepler/workflows">
     Prompt recipes built on /triage, /rca and /runbook.

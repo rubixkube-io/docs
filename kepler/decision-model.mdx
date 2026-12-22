@@ -17,13 +17,13 @@ It is off by default, and nothing is sent anywhere until you pick one.
 
 <Steps>
   <Step title="Connect a provider that serves one">
-    In **Settings > Models**, under Providers, connect a provider that serves decision models. Those providers show a **Decision models** line on their card.
+    In **Settings > Models**, under Providers, connect one of the providers in the table below.
   </Step>
   <Step title="Pick it">
     Under **Models**, set **Decision model**, the same way you pick the image model.
   </Step>
-  <Step title="Test it">
-    **Test** sends one fixed command and shows the answer, how long it took, and which model answered.
+  <Step title="Check that it answers">
+    Kepler tests the model as soon as you pick it. The row says **Ready** and how long the answer took, or **Not answering** if something is wrong.
   </Step>
 </Steps>
 
@@ -38,7 +38,7 @@ It is off by default, and nothing is sent anywhere until you pick one.
 Kepler's rules and the [always-blocked list](/kepler/permissions) still decide what runs. The decision model can only make a decision stricter:
 
 - It answers a few questions about a shell command or MCP call: does it write, which environment does it touch (prod, staging, local), and can it be undone.
-- If it is confident a command writes, and the rules would have let it run without asking, Kepler asks you instead. The card says the decision model raised it.
+- If it is confident a command writes, and the rules would have let it run without asking, Kepler asks you instead. The card says the decision model raised it. In Observe, an integration call it reads as a write is refused.
 - A "read" answer never skips a card, never clears a block, and never touches the always-blocked list.
 - On the [unknown-command card](/kepler/postures#the-unknown-command-card) it adds a suggestion, such as "The decision model reads it as read-only (96% sure)". You still decide. It never writes a rule on its own.
 
@@ -48,7 +48,7 @@ To keep it fast and cheap, Kepler asks only where the answer adds something. A c
 
 ### What leaves your machine
 
-The command with secrets masked, the name of the environment it targets, and what Kepler's own rules said. Not the output and not the conversation. If the decision model times out or fails, Kepler carries on with its rules alone.
+For a command: the command with secrets masked, the name of the environment it targets, and what Kepler's own rules said. For an integration call: the server, the tool and its description, and for tools that can either read or write, the request itself with secrets masked. The output and your conversation are not sent. If the decision model times out or fails, Kepler carries on with its rules alone.
 
 ## Use it yourself
 

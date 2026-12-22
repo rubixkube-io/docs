@@ -9,30 +9,34 @@ keywords: ["kepler topology", "infrastructure map", "kepler inventory", "kepler 
 
 Kepler keeps a map of your infrastructure so it knows what you mean by a name. It builds the map by reading what is already on your machine: your kubeconfig, your SSH config, your cloud CLIs and the repositories in your workspaces. The scan runs in the background and keeps the map current. Ask about `checkout` or `db-7` and Kepler already knows which cluster, host or account you mean.
 
-In this tutorial (1:08), Kepler answers what changed in the payment namespace.
+<Note>
+Topology is part of Pro and the 14-day Pro trial.
+</Note>
+
+In this tutorial (1:08), Kepler answers what changed in the payment namespace. It was recorded on an earlier version, so the window looks a little different.
 
 <Frame>
   <iframe className="w-full aspect-video rounded-xl" src="https://www.youtube-nocookie.com/embed/5cQJkjvK3hg?rel=0" title="Kepler Tutorial 01: Topology" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
 </Frame>
 
-The map stays on your machine. Kepler only reads what you already have access to, and it does not contact your clusters until you have chosen a model.
+The map is stored on your computer, and Kepler only reads what you already have access to. Two things go to the model you chose: the parts of the map that help answer your question, and, when **Enrich from chat sessions** is on, your recent chats and what the scan found, so Kepler learns what you call things. Set it to **Never** in [Settings > Topology](#settings-topology) to stop the second one.
 
-{/* SCREENSHOT: kepler/topology-map.png : state: Topology on the Map tab, the tree expanded to kind-kepler-docs > ns > kepler-docs > checkout, the workload selected and its detail on the right */}
+{/* SCREENSHOT: kepler/topology-map.png : state: Topology on the Map tab, the tree expanded to clusters > prod-eu > ns > prod > checkout, the workload selected and its detail on the right */}
 <Frame>
-  <img src="/images/kepler/topology-map.png" alt="The Kepler Topology panel on the Map tab. The tree lists clouds, clusters and Docker contexts, expanded to the checkout workload in the kepler-docs namespace of the kind-kepler-docs cluster. The detail on the right shows its path, when and from which source it was observed, its image nginx:doesnotexist, its kind, labels and replicas." />
+  <img src="/images/kepler/topology-map.png" alt="Kepler's Topology on the Map tab. The tree lists clusters and hosts, expanded to the checkout workload in the prod namespace of the prod-eu cluster. The detail on the right shows where and when Kepler saw it, its image, kind, labels, replicas and recent changes." />
   <Caption>The map. Pick anything in the tree to see what Kepler knows about it.</Caption>
 </Frame>
 
 ## Open the map
 
-Click **Topology** in the sidebar. The panel has two tabs:
+Click **Topology** in the sidebar. It opens in a pane with two tabs:
 
 | Tab | What it shows |
 |---|---|
 | **Map** | Everything Kepler found, as a tree. Search it, filter it by type, and pick an item to see its details and recent changes. |
 | **Activity** | What the scan did, newest first, with **Needs you** at the top when something is waiting for your answer. The tab shows a count while anything waits. |
 
-**Scan** at the top of the panel scans everything now. The **More** menu holds **Recent changes**, a list of what changed across the map, and **Sources and settings**, which opens **Settings > Topology**.
+**Scan** at the top scans everything now. The **More** menu holds **Recent changes**, a list of what changed across the map, and **Sources and settings**, which opens **Settings > Topology**.
 
 Right-click any item for its actions:
 
@@ -129,9 +133,9 @@ Each proposal quotes what was said that led to it, and counts how often it came 
 
 Telling Kepler something directly is different from Kepler working it out. "When I say prod, I mean gke-prod-eu" is an instruction and is saved at once. A guess from the conversation always waits for you.
 
-{/* SCREENSHOT: kepler/topology-needs-you.png : state: Topology brought to center on the Activity tab: two failed sources with Try again, Ignore and Ask Kepler, two proposals from a conversation with No and Add, Decline all and Keep all, the scan log below */}
+{/* SCREENSHOT: kepler/topology-needs-you.png : state: Topology on the Activity tab: one failed source, three proposals from a conversation, Decline all and Keep all, the scan log below */}
 <Frame>
-  <img src="/images/kepler/topology-needs-you.png" alt="The Kepler Topology panel brought to center, on the Activity tab. Under Needs you, two sources that could not be scanned, an AWS profile that is not signed in and a list file that no longer exists, each with Try again, Ignore and Ask Kepler. Below them, two proposals Kepler made from a conversation: read the lab-machines.ini inventory into the map, and add the host orders-db. Each quotes why it was proposed and offers No and Add, with Decline all and Keep all under them. The scan log follows." />
+  <img src="/images/kepler/topology-needs-you.png" alt="Kepler's Topology on the Activity tab. Under Needs you, one source could not be scanned because its file is missing, with buttons to try again, ignore it or ask Kepler. Below it are three proposals: a name for checkout, a new host, and an inventory file to read. Each says why it was proposed and can be accepted or declined, with Decline all and Keep all under them. The scan log follows." />
   <Caption>Needs you holds what Kepler cannot settle on its own: sources that failed and proposals from your conversations.</Caption>
 </Frame>
 
@@ -152,14 +156,13 @@ A source that fails stays in the rotation, so it recovers on its own once access
 | Scanning | On or paused. |
 | Frequency | How often Kepler checks for changes: every 5, 15 or 30 minutes, every hour, or every 6 hours. |
 | Enrich from chat sessions | How often Kepler reads your recent conversations to learn what you call things and tag what belongs together: never, or every 4, 8 or 16 scans. |
-| Sources | Every source with its status: **Not scanned yet**, **Working**, **Failed** or **Skipped**. Filter the list to see only problems. |
+| Sources | Every source with its status: **Not scanned yet**, **Working**, **Failed**, **Skipped** or **Gone**. Filter the list to see only problems. Integrations that can feed the map are listed here too, marked **Not added**, with an **Add** button. |
 | Add your own list | Read a file of machines you keep yourself. |
-| Connected tools | Integrations that can feed the map, with **Add** for the ones not added yet. |
 | Clear the map | Start the map over. |
 
 ## Ask about it in chat
 
-You rarely need to open the panel. Ask in plain words and Kepler looks it up on the map:
+You rarely need to open the map. Ask in plain words and Kepler looks it up:
 
 ```
 What changed in the payments namespace this week?

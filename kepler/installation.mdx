@@ -43,7 +43,10 @@ Kepler is a desktop app. Download the installer for your operating system from t
     sudo dnf install ./Kepler-<version>-x86_64.rpm
     ```
 
-    If your package manager does not pull the dependencies in, install them first: `libwebkit2gtk-4.1-0` and `libgtk-3-0` on Debian-based systems, `webkit2gtk4.1` and `gtk3` on RPM-based systems.
+    If your package manager does not pull the dependencies in, install them first:
+
+    - Debian and Ubuntu: `libwebkit2gtk-4.1-0`, `libgtk-3-0`, `libayatana-appindicator3-1`, `libssl3` (`libssl3t64` on newer versions), `gstreamer1.0-plugins-good` and `git`.
+    - Fedora and RHEL: `webkit2gtk4.1`, `gtk3`, `libayatana-appindicator-gtk3`, `openssl-libs`, `gstreamer1-plugins-good` and `git`.
 
     Launch Kepler from your application menu.
   </Tab>
@@ -51,9 +54,9 @@ Kepler is a desktop app. Download the installer for your operating system from t
 
 ## Verify the first launch
 
-On first launch Kepler shows a sign-in screen. Sign in with Google, GitHub, or email through your browser. After that, Kepler asks a few short questions (your name, where you sit in the stack, what you look after, and whether to share usage), then drops you on the chat landing where you connect a model.
+On first launch Kepler shows a sign-in screen. Sign in with Google, GitHub, or email through your browser. After that, Kepler asks a few short questions (your name, where you sit in the stack, what you look after, and whether to share usage), then opens the home screen, where you connect a model. It also asks if you trust your home folder, which is your first workspace. Choose **Trust folder** to start chatting there. See [Trust a folder](/kepler/workspace#trust-a-folder).
 
-If you get as far as the chat landing, the install is good. The [Quickstart](/kepler/quickstart) picks up from there.
+If you see the home screen, the install is good. The [Quickstart](/kepler/quickstart) picks up from there.
 
 To confirm the version at any time, open **Settings > General > About**, or on macOS use **Kepler > About Kepler** in the menu bar.
 
@@ -81,10 +84,10 @@ Updating Kepler never touches your conversations, memory, or settings. They live
     macOS 13 or later (Apple Silicon). 64-bit Windows. Linux with WebKitGTK 4.1 and GTK 3.
   </Card>
   <Card title="Account" icon="user">
-    A Kepler sign-in (Google, GitHub, or email). Free. Hosted models are part of Pro, and every new account starts with a 14-day Pro trial. On Free, use your own model key or Ollama.
+    A Kepler sign-in (Google, GitHub, or email). Every new account starts with a 14-day Pro trial. After that, Free runs on one computer with your own model key or Ollama. See [what each plan includes](/kepler/settings#what-each-plan-includes).
   </Card>
   <Card title="A model" icon="microchip">
-    Use the hosted Kepler models with your sign-in, or bring your own key for Anthropic, OpenAI, Google, xAI, AWS Bedrock, OpenRouter, or any OpenAI-compatible endpoint. Ollama works for fully local models.
+    Use the hosted Kepler models on Pro or the trial, or bring your own key for Anthropic, OpenAI, Google (Gemini API or Vertex AI), xAI, AWS Bedrock, OpenRouter, or any OpenAI-compatible endpoint. You can sign in with a ChatGPT plan through OpenAI Codex. Ollama works for fully local models.
   </Card>
   <Card title="Your existing tools" icon="wrench">
     Kepler uses what is already on the machine: `kubectl` and your kubeconfig, cloud CLIs, SSH config. There is nothing to install in your clusters.

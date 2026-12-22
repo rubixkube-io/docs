@@ -21,17 +21,18 @@ A row of chips across the top picks what you are looking at: **Plugins**, **Skil
 
 One search box covers every chip. Type in it and the page moves to a chip with matches, with a count on each chip that has any.
 
-Every chip draws the same kind of list. Items are grouped by where they come from, each row has a switch and a menu, and long groups show five rows before **Show more**.
+Every chip shows the same kind of list. Items are grouped by where they come from, most rows have a switch and a menu, and long groups show five rows first, with a button for the rest.
 
 | Group | What is in it |
 |---|---|
 | Installed | Plugins you installed. |
 | All workspaces | Yours, saved in `~/.kepler`. Used everywhere. |
-| The workspace's name | Saved in that workspace's `.kepler` folder. Used only there. |
-| From plugins | Brought by a [plugin](/kepler/plugins), grouped per plugin. Read-only. |
+| Workspace, with its name | Saved in that workspace's `.kepler` folder. Used only there. |
+| From plugin, with its name | Brought by a [plugin](/kepler/plugins). Read-only. |
 | Built-in | What ships with Kepler. |
 | From integrations | Skills that come with a connected integration. |
-| From runbooks | Runbooks saved in memory, offered as slash commands. |
+| From MCP server, with its name | Skills an MCP server offers. **Off until you turn them on.** |
+| From runbooks | Runbooks from earlier versions of Kepler, offered as slash commands. |
 | From Claude Code | Found on this machine in Claude Code's folders. Not used until you import them. |
 
 ### The workspace filter
@@ -45,6 +46,8 @@ Install, view, update, switch and remove [plugins](/kepler/plugins). **Add plugi
 ## Skills
 
 Create a skill from a template, import one, edit its `SKILL.md`, add a script beside it, or switch it off. Skills you have in Claude Code's folders show under **From Claude Code** until you import them. See [Extend Kepler](/kepler/extend#skills).
+
+A skill from an MCP server is off at first. When you switch it on, Kepler shows you what the skill says and which files it has. Read it, then choose **Turn on**. If the server changes the skill later, it goes off again until you have read the new version.
 
 ## Hooks
 
@@ -67,11 +70,11 @@ Below the list, **Kepler's own agents** set the model for each part of Kepler:
 
 | Agent | What it does |
 |---|---|
-| Kepler | The agent you chat with. Toggle thinking and set its default effort. |
+| Kepler | The agent you chat with. Set how hard it thinks by default. You can change it for one conversation in the composer's model menu. |
 | Automation builder | The chat on an automation's page. Uses the chat model unless you pick another. |
 | Memory | The background worker that turns your conversations into lasting knowledge. A small, fast model is enough. |
 | Topology | The worker that keeps your infrastructure map current. |
-| Shadow | A read-only watcher that pre-investigates incidents before you ask. |
+| Shadow | A read-only watcher that looks into incidents before you ask. Marked **Coming soon**. |
 
 ## Where to go next
 

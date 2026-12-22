@@ -8,6 +8,22 @@ Here's what changed recently, newest first, and why you'd care. Some features ne
 
 ## December 2026
 
+### Kepler
+
+Kepler 0.2.5 is a new look for the whole app. Some features are part of **Pro**, and the entry says so.
+
+- **Everything opens side by side.** Conversations, terminals, browsers, files and reports each open in their own pane. Split, drag, resize or zoom them, and keep several layouts as tabs. [The workspace](/kepler/workspace#tabs-and-split-panes).
+- **A new look you can adjust.** The window has a see-through glass finish on macOS, and you set how much shows through. The sidebar groups sessions by day. [Appearance](/kepler/settings#appearance).
+- **One composer.** Mode, model, workspace and attachments sit in one bar. Choose how hard the model thinks from the model menu. [The composer](/kepler/workspace#the-composer).
+- **Scale and restart with your OK.** Kepler can now scale and restart things. Observe refuses, and Assist and Yolo ask you first. Deletes stay blocked in every mode. [Permissions](/kepler/permissions#scale-and-restart-always-ask).
+- **Fewer needless questions.** Kepler reads a whole command, pipes and loops included, so more checks run without asking. Scratch files in `/tmp` no longer ask either. [Permissions](/kepler/permissions).
+- **You decide which folders to trust.** Kepler asks before it starts in a new folder, and shows what the folder brings with it. [Trust a folder](/kepler/workspace#trust-a-folder).
+- **Your own coding agents.** Run Claude Code, Codex and others inside Kepler on your own account, and let Kepler hand them a fix. This is an experiment and is off by default. [Agent sessions](/kepler/agent-sessions).
+- **Clearer war rooms.** Each agent works in a pane you can move, and every approval waits with the lead. You can now run a room in Observe. [War rooms](/kepler/war-room). Pro.
+- **Memory pages are now artifacts.** Move your old pages across with one click, or export them. The originals are kept. [Memory](/kepler/memory#if-you-had-memory-pages).
+- **Skills from MCP servers.** A server can offer skills as well as tools. They are off until you read them and turn them on. [Skills](/kepler/extend#skills-from-an-mcp-server).
+- **Check your hooks.** Hooks that match `run_command` or `run_read` no longer run before shell commands. Match `Bash` instead. [Hooks](/kepler/hooks#tool-names).
+
 ### Rubix CLI
 
 - **Notifications when Rubix needs you.** When Rubix asks for approval, asks a question, or stops on an error while your terminal is in the background, you get a desktop notification in iTerm2, Ghostty, WezTerm, kitty, foot and Warp. Other terminals ring the bell. `RUBIX_NOTIFY=0` turns notifications off. [Configuration](/cli/configuration#environment-variables).

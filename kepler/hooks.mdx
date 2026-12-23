@@ -27,7 +27,7 @@ You can also just ask in chat. Kepler checks the hooks you already have, drafts 
 
 ## Add one in Settings
 
-Open **Settings > Customize** and pick the **Hooks** chip. **New hook** builds a hook from fields: when it runs, which tools it applies to, the hook type, a timeout, **Block if it fails**, and **Save for** (all workspaces, or one). Each hook has its own switch, and **Hooks on** at the top switches every hook at once. See [Customize](/kepler/customize).
+Open **Settings > Customize** and pick the **Hooks** chip. **New hook** builds a hook from fields: when it runs, which tools it applies to, the hook type, a timeout, **Block if this hook fails or times out**, and **Save for** (all workspaces, or one). Each hook has its own switch, and **Hooks on** at the top switches every hook at once. See [Customize](/kepler/customize).
 
 ## Where hooks live
 
@@ -36,13 +36,15 @@ Open **Settings > Customize** and pick the **Hooks** chip. **New hook** builds a
 | `~/.kepler/hooks.json` | You | As soon as it is saved. |
 | `<workspace>/.kepler/hooks.json` | Anyone with the repository | Only after you trust it in **Settings > Customize > Hooks**. |
 
+[Trusting a folder](/kepler/workspace#trust-a-folder) lets Kepler start sessions there. It does not switch on the folder's hooks. You review each hook on its own.
+
 A workspace hook is trusted by a fingerprint of its exact content. If a `git pull` changes it, or adds a new one, it stops running until you review it again. Customize shows a banner when a workspace has hooks waiting for review. The fingerprint covers the hook entry, not a script it calls, so if a hook runs `./guard.sh`, review that script too.
 
 Kepler's own file and shell tools can read these files but never write them. Only you change your hooks.
 
 ### Hooks you wrote for other agents
 
-Kepler reads the same hook format Claude Code uses, so hooks you already wrote work here unchanged. Kepler finds them in `~/.claude/settings.json` and a project's `.claude/settings*.json`, but never runs them from there. Customize lists them under **From Claude Code** with an **Import** button, which copies the hook into the matching Kepler file.
+Kepler reads the same hook format Claude Code uses, so most hooks you already wrote work here unchanged. Check the tool names your hook matches, because [some differ](#tool-names). Kepler finds them in `~/.claude/settings.json` and a project's `.claude/settings*.json`, but never runs them from there. Customize lists them under **From Claude Code** with an **Import** button, which copies the hook into the matching Kepler file.
 
 ## A first hook by hand
 
@@ -106,7 +108,7 @@ Events that can block may stop or change the action. The rest are for context, l
 | `TeammateIdle` | A war room member ends its turn. | No |
 | `InstructionsLoaded` | `kepler.md` or a skill is loaded. | No |
 | `ConfigChange` | Settings, rules or hook files change. | No |
-| `CwdChanged` | A chat's workspace folder changes. | No |
+| `CwdChanged` | A chat gets a different working folder. | No |
 | `FileChanged` | A file watcher fires. | No |
 | `PreModelSwitch`, `PostModelSwitch` | A chat's model changes. | `PreModelSwitch`: yes. |
 | `Elicitation`, `ElicitationResult` | Kepler asks you a question in a card. | `Elicitation`: yes |
@@ -124,18 +126,35 @@ Kepler adds four events of its own, in the same format:
 
 ## What a hook receives
 
-A hook gets JSON on stdin. It includes `session_id` (the chat), `transcript_path`, `cwd`, `hook_event_name` and `permission_mode` (the posture). Kepler adds `kepler_agent`. Tool events add `tool_name`, `tool_input`, `tool_use_id` and `kepler_tool_name`, and `tool_response` afterwards.
+A hook gets JSON on stdin. It includes `session_id` (the chat), `transcript_path`, `cwd`, `hook_event_name` and `permission_mode` (the posture). Kepler adds `kepler_agent`. Tool events add `tool_name`, `tool_input`, `tool_use_id` and `kepler_tool_name`, and `tool_response` afterwards, or `error` if the tool failed.
 
-Tool names are mapped so matchers written for Claude Code work. A matcher may use either name.
+### Tool names
+
+These names work the same in Kepler and Claude Code. A matcher may use either column.
 
 | Name in the matcher | Kepler tool | Input |
 |---|---|---|
-| `Bash` | `run_command`, `run_read`, `run_read_on` | `{command}` |
+| `Bash` | `bash`, `run_read_on` | `{command}` |
 | `Write` | `write_file` | `{file_path, content}` |
 | `Edit` | `edit_file` | `{file_path, old_string, new_string}` |
 | `WebFetch` | `web_fetch` | `{url}` |
 | `AskUserQuestion` | `ask_user` | unchanged |
 | `mcp__<server>__<tool>` | That MCP tool | unchanged |
+
+For other tools, use Kepler's own name:
+
+| In Claude Code | In Kepler |
+|---|---|
+| `Read` | `fs_read_file` |
+| `Grep` | `fs_grep` |
+| `Glob` | `fs_glob` |
+| `WebSearch` | `web_search` |
+
+<Warning>
+**Update hooks that match `run_command` or `run_read`.** Since 0.2.5, Kepler runs shell commands through one tool called `bash`, so a hook that matches the old names no longer runs before a command. Use `Bash` instead. It covers every shell command.
+</Warning>
+
+Kepler can group several read-only lookups into one step, called `run_code`. Your hooks run for that step and for each lookup inside it.
 
 A matcher made of letters, digits, `_`, `|` and `,` means exact names, such as `Bash|Edit`. Anything else is a regular expression searched anywhere in the name, so `Edit.*` also matches `NotebookEdit`. Anchor it (`^Edit$`) when that matters.
 
@@ -188,6 +207,7 @@ An `http` hook looks like this:
 - A mistake in `hooks.json` shows as a banner in Customize. The broken entry is skipped and every other hook keeps running.
 - If your login shell prints text before your JSON, Kepler reads the last line that is a JSON object.
 - A hook in a workspace that stopped running usually changed and needs review again.
+- A hook that stopped running before shell commands after you updated to 0.2.5 probably matches an old tool name. See [Tool names](#tool-names).
 
 ## Where to go next
 

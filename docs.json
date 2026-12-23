@@ -209,6 +209,7 @@
               "kepler/customize",
               "kepler/hooks",
               "kepler/plugins",
+              "kepler/agent-sessions",
               "kepler/decision-model"
             ]
           },

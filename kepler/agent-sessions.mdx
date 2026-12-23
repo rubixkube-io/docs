@@ -1,0 +1,219 @@
+---
+title: "Agent sessions"
+sidebarTitle: "Agent sessions"
+tag: "New"
+description: "Run Claude Code, Codex and other coding agents inside Kepler, each in its own session on your own account. Kepler finds the cause, hands your agent the fix, and checks the result."
+keywords: ["kepler agent sessions", "kepler claude code", "kepler codex", "agent client protocol", "acp client", "coding agent handoff", "kepler experiments"]
+"og:title": "Agent sessions"
+"og:description": "Run your own coding agents inside Kepler, and hand work to them."
+---
+
+Kepler is good at finding out why something broke. When the fix is a code change, your coding agent is often the better one to make it. Agent sessions bring the two together: open Claude Code, Codex or another agent inside Kepler, and let Kepler pass it the work.
+
+For example, checkout keeps crashing. Kepler traces it to a wrong key in a config file. You say "send this to Claude Code", and Kepler writes up the cause and the evidence. Claude Code makes the change, and Kepler checks it.
+
+You can use agent sessions in two ways:
+
+- **[Work with an agent yourself](#work-in-an-agent-session)**, in its own pane beside your investigation.
+- **[Let Kepler hand work to it](#hand-work-from-kepler-to-an-agent)**, and follow along from the Kepler chat.
+
+<Note>
+Agent sessions are an experiment and are off by default. You need the agent installed on your computer and your own account with it.
+</Note>
+
+## Turn it on
+
+<Steps>
+  <Step title="Install your agent and sign in">
+    Use the agent's own command line for this. The [table of agents](#which-agents-work) lists the sign-in command for each one.
+  </Step>
+  <Step title="Open Settings > Experiments">
+    Under **Agent sessions**, switch on **Show my agents on the home screen**.
+  </Step>
+  <Step title="Check that your agent is ready">
+    **Ready** means you can start. If a row has a **Set up** button, click it once. If you skip this, Kepler does it the first time you use the agent.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: kepler/agent-sessions-settings.png : state: Settings > Experiments, Agent sessions switched on, two agents ready, the Not installed list below */}
+<Frame>
+  <img src="/images/kepler/agent-sessions-settings.png" alt="The Agent sessions group under Settings, Experiments. Show my agents on the home screen is switched on. Claude Code and Codex are Ready, OpenCode has a Set up button, and other agents are listed under Not installed." />
+  <Caption>Kepler lists the agents already on your computer.</Caption>
+</Frame>
+
+## Start a session
+
+Click the arrow beside **New session** in the sidebar and pick an agent. You can also start one from the **+** menu on any pane, or from the list in a new pane.
+
+{/* SCREENSHOT: kepler/agent-session-start.png : state: the menu open from the arrow beside New session, listing the installed agents */}
+<Frame>
+  <img src="/images/kepler/agent-session-start.png" alt="The Kepler sidebar with the menu open beside New session. Under New session with your own agent, it lists Claude Code, Codex and OpenCode." />
+  <Caption>New session on its own always starts Kepler. The arrow lists your agents.</Caption>
+</Frame>
+
+The agent works in the session's workspace folder, so pick the repository you want it to change before you send the first message. A session keeps its agent. To use a different one, start another session.
+
+## Work in an agent session
+
+Type to the agent as you would in its own app. You see its replies, the files it reads and the commands it runs.
+
+{/* SCREENSHOT: kepler/agent-session-chat.png : state: a Claude Code session part-way through a task, with its own question above the composer */}
+<Frame>
+  <img src="/images/kepler/agent-session-chat.png" alt="A Claude Code session in Kepler, part-way through a fix to the checkout config. Above the composer, a card reads Claude Code asks, to write a test file, with the choices Yes, Yes, allow all edits during this session, and No. The composer shows the agent's own mode, Manual, and its own model." />
+  <Caption>When the agent needs your approval, it asks here, in its own words.</Caption>
+</Frame>
+
+- **Answer its questions.** A card headed with the agent's name, such as **Claude Code asks**, shows what it wants to do. The buttons are the agent's own choices.
+- **Change its model or mode.** Both sit in the composer, where Kepler's usually are. The choices come from the agent.
+- **Add context.** Attach files, or type `@` to add a file, a folder, terminal output or a browser page.
+- **Use its slash commands.** Type `/` to see the agent's own commands, if it has any.
+- **Carry on in its command line.** With Claude Code and Codex, open the model menu and choose **Open in terminal**. What you say there does not show in the Kepler chat, but the agent remembers it when you come back.
+
+You can close the pane and come back later. The session is in the sidebar with your others, and the agent picks up where it left off.
+
+### How it differs from a Kepler session
+
+An agent session is the other agent, not Kepler. Kepler shows the conversation and adds nothing to it.
+
+| | In an agent session |
+|---|---|
+| Account and cost | The agent runs on your own account. It does not use your Kepler plan or credit. |
+| Permissions | The agent's own. **Kepler's modes, permissions and always-blocked list do not apply.** |
+| Memory | The agent does not see what Kepler remembers, and Kepler does not learn from the session. |
+| Tools | The agent's own. Kepler does not share its tools or the integrations you connected to it. |
+| Machine | The agent works on this computer, in the session's workspace folder. |
+
+<Warning>
+Check the agent's mode before you start. Kepler's always-blocked list does not protect you in an agent session. Only the agent's own settings do.
+</Warning>
+
+## Hand work from Kepler to an agent
+
+This works best once Kepler has found the cause and the next step is a change to code or config in a repository.
+
+<Steps>
+  <Step title="Ask Kepler to send it">
+    Say which agent, and what you want done:
+
+    ```
+    Send this to Claude Code: fix the config key and add a test for it.
+    ```
+
+    Or press **Send to an agent** under Kepler's last reply and pick one. If the change belongs in another repository, name its folder. It has to be one this chat can already reach.
+  </Step>
+  <Step title="Read the brief">
+    The agent has not seen your conversation, so Kepler writes it a brief. It covers the goal, what Kepler found and the evidence, what to change and what to leave alone, and how to check the fix.
+
+    Who sends the brief depends on Kepler's mode:
+
+    | Mode | What happens |
+    |---|---|
+    | **Observe** | The agent's session opens beside the chat with the brief in its composer. Edit it if you like, then send it. Nothing starts until you do. |
+    | **Assist** | A card asks first. Press **Send** or **Reject**. |
+    | **Yolo** | Kepler sends the brief at once. |
+
+    {/* SCREENSHOT: kepler/agent-session-handoff-approve.png : state: Kepler in Assist, the brief in the hand-off card, the approval card with Send and Reject */}
+    <Frame>
+      <img src="/images/kepler/agent-session-handoff-approve.png" alt="A Kepler chat in Assist. The hand-off card shows the brief Kepler wrote for Claude Code, and the approval card above the composer offers Reject and Send." />
+      <Caption>In Assist, you can read the brief before it goes.</Caption>
+    </Frame>
+  </Step>
+  <Step title="Follow the work">
+    The agent works in its own session. The card in the Kepler chat says whether it is working, needs you or has finished. Press **Open** to watch, or carry on with Kepler in the meantime.
+
+    {/* SCREENSHOT: kepler/agent-session-handoff.png : state: the Kepler chat with the hand-off card on the left, the Claude Code session working on the right */}
+    <Frame>
+      <img src="/images/kepler/agent-session-handoff.png" alt="A Kepler chat on the left and a Claude Code session on the right. The card in the Kepler chat says Claude Code is working." />
+      <Caption>Your investigation on the left, the fix on the right.</Caption>
+    </Frame>
+
+    If the agent asks for approval, you answer it. Kepler never answers for you.
+  </Step>
+  <Step title="See what changed">
+    When the agent finishes, Kepler checks the work itself. It reads the change, tells you what it confirmed and what it only has the agent's word for, and says what is left to do. In the example below, the fix is in the repository but not in production yet.
+
+    Press **Details** on the card to see the brief, the files that changed and the agent's own report. Press **Verify** to have Kepler check again.
+
+    {/* SCREENSHOT: kepler/agent-session-verify.png : state: the finished hand-off card with Details open, and Kepler's own check below it */}
+    <Frame>
+      <img src="/images/kepler/agent-session-verify.png" alt="The Kepler chat after Claude Code finished. The card, with Details open, shows the brief, the two files that changed and the agent's report. Below it, Kepler reads the change and says that the fix in the repository is right, that it did not run the test itself, and that production still has the old key." />
+      <Caption>Kepler reads the change and tells you what it found.</Caption>
+    </Frame>
+  </Step>
+  <Step title="Ask for more">
+    Tell Kepler what is missing, such as "ask it to cover the empty value too". Kepler sends a follow-up to the same session, so the agent still has the context. Wait until the agent has finished its current turn.
+  </Step>
+</Steps>
+
+<Warning>
+The agent can change files in the folder it works in. Review its changes before you commit or deploy them.
+</Warning>
+
+### What to hand over
+
+| Ask Kepler | What the agent does |
+|---|---|
+| "Send this to Codex: fix the retry loop you found in payments and add a test." | Changes the code and runs the test. |
+| "Have Claude Code raise the memory limit in the Helm chart. Do not deploy it." | Edits the chart and leaves the rollout to you. |
+| "Ask Claude Code where this error is thrown and what can trigger it." | Reads the code and reports back. |
+
+Keep live systems with Kepler. It can read your clusters and dashboards, and its always-blocked list applies there. Hand over the work that belongs in a repository.
+
+## Which agents work
+
+Run the sign-in command in a terminal once, before you use the agent in Kepler.
+
+| Agent | Account it uses | Sign in with |
+|---|---|---|
+| Claude Code | Your Claude account | `claude` |
+| Codex | Your ChatGPT account | `codex login` |
+| Antigravity | Your Google account | `agy login` |
+| GitHub Copilot | Your GitHub account | `copilot login` |
+| Grok Build | Your Grok account | `grok login` |
+| Kimi Code | Your Kimi account | `kimi login` |
+| Qoder | Your Qoder account | `qodercli login` |
+| Devin | Your Devin account | `devin auth login` |
+| Mistral Vibe | Your Mistral account | `vibe --setup` |
+| Kiro | Your Kiro account | `kiro-cli login` |
+| Junie | Your JetBrains account | `junie` |
+| OpenCode | The providers you set up in it | `opencode auth login` |
+| Cline | The providers you set up in it | `cline auth` |
+| Kilo | The providers you set up in it | `kilo auth` |
+| Goose | The providers you set up in it | `goose configure` |
+| Hermes Agent | The providers you set up in it | `hermes setup` |
+| OpenHands | The providers you set up in it | `openhands` |
+| Qwen Code | The providers you set up in it | `qwen`, then `/auth` |
+
+Setting up Claude Code or Codex in Kepler needs Node.js 22 or newer on your computer.
+
+### Add another agent
+
+You can add any agent that supports the [Agent Client Protocol](https://agentclientprotocol.com). Under **Custom agents** in **Settings > Experiments**, click **Add agent**, then fill in its **Name**, the **Command** that starts it, and any **Arguments**. Kepler runs that command on your computer, so add only agents you trust.
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| **Did not start. Try again** | Point at it to see the reason, then click it to try again. If the agent needs you to sign in, use the command in the table above. |
+| The agent is under **Not installed** | Install it, then open **Settings > Experiments** again. |
+| A message that the agent needs Node.js or npm | Install Node.js 22 or newer, which includes npm. Then click **Set up**. |
+| No arrow beside **New session** | Switch on **Show my agents on the home screen**, and check that at least one agent is installed. |
+| The hand-off card says **Not sent yet** | The brief is a draft. Press **Send** on the card, or open the agent's session and send it from there. |
+| The hand-off card says the agent **needs you** | Press **Open** and answer its question. |
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="The workspace" icon="table-columns" href="/kepler/workspace">
+    Keep an agent session and your investigation side by side.
+  </Card>
+  <Card title="Postures" icon="shield-halved" href="/kepler/postures">
+    What Kepler asks before it does something.
+  </Card>
+  <Card title="Extend Kepler" icon="puzzle-piece" href="/kepler/extend">
+    Kepler's own specialist agents, skills and integrations.
+  </Card>
+  <Card title="Use Kepler in your editor" icon="code" href="/kepler/terminal#use-kepler-in-your-editor">
+    The other way round: run Kepler inside an editor.
+  </Card>
+</CardGroup>

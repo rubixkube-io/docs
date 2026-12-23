@@ -9,7 +9,11 @@ keywords: ["kepler war room", "incident response ai", "multi agent incident", "s
 
 A war room is Kepler's mode for incidents. You describe what is breaking. Kepler takes the lead, brings in agents as it needs them, and each agent works one angle of the problem in its own pane beside the conversation. You watch all of them, approve what needs approving, and get one set of findings.
 
-In this tutorial (0:54), three agents work on an API that returns 500 errors.
+<Note>
+War rooms are part of Pro and the 14-day Pro trial.
+</Note>
+
+In this tutorial (0:54), three agents work on an API that returns 500 errors. It was recorded on an earlier version, so the window looks a little different.
 
 <Frame>
   <iframe className="w-full aspect-video rounded-xl" src="https://www.youtube-nocookie.com/embed/CLMOXstcn50?rel=0" title="Kepler Tutorial 02: War Rooms" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
@@ -25,12 +29,12 @@ For a single question with a single thread of investigation, a normal session is
 
 ## Start a war room
 
-Choose **New war room** in the sidebar. The landing asks one thing: **What are you seeing? A symptom is enough.**
+Choose **New war room** in the sidebar, or from the **+** menu on any pane. Kepler asks one thing: **What are you seeing? A symptom is enough.**
 
-{/* SCREENSHOT: kepler/war-room-landing.png : state: the War Room landing page with the composer and the four quick-start chips (Outage, Slowdown, Bad deploy, Unexplained change) */}
+{/* SCREENSHOT: kepler/war-room-landing.png : state: the War Room landing page with the composer and the four quick starts (Outage, Slowdown, Bad deploy, Unexplained change) */}
 <Frame>
-  <img src="/images/kepler/war-room-landing.png" alt="The Kepler war room landing page: the heading War Room, the line Kepler spawns a team of agents, a composer asking What are you seeing? A symptom is enough, and four quick-start chips." />
-  <Caption>The war room landing. Pick a quick start or describe the symptom yourself.</Caption>
+  <img src="/images/kepler/war-room-landing.png" alt="The Kepler war room start page: the heading War Room, the line Kepler spawns a team of agents, a composer in Assist asking What are you seeing? A symptom is enough, and four quick starts: Outage, Slowdown, Bad deploy and Unexplained change." />
+  <Caption>Pick a quick start or describe the symptom yourself.</Caption>
 </Frame>
 
 Four quick starts fill the composer with an opening you can edit:
@@ -42,9 +46,9 @@ Four quick starts fill the composer with an opening you can edit:
 | Bad deploy | Errors started right after a release. Was it the deploy, and do we roll back or fix forward? |
 | Unexplained change | Behaviour changed and nothing obvious shipped. Find what moved: config, infra, dependencies or data. |
 
-Clicking a chip inserts the text rather than sending it, because you have the specifics and the card does not. Add the service, the time, the cluster, then send.
+A quick start fills in the text but does not send it. Add the service, the time and the cluster, then send.
 
-A war room runs in **Assist** or **Yolo**, chosen when you open it. Observe is not offered here: the room exists so that members can work, and Observe would leave them unable to. The always-blocked list still applies to every member.
+A war room starts in **Assist**, so every change asks you first. Before you send, you can pick **Observe** to keep the whole team read-only, or **Yolo** for fewer prompts. You can also change the mode while the room is running, and it applies to every agent at once. The [always-blocked list](/kepler/permissions#always-blocked) applies in all three.
 
 ## Starter prompt
 
@@ -54,25 +58,48 @@ Checkout is returning 502s in prod since about 09:40. The api service deployed a
 
 ## What you see
 
-Kepler answers first as the lead, then spawns members as the investigation branches. Each member gets its own pane beside the conversation, with a name, a colour and its own transcript. Members persist: they keep their context and are re-entered as the room needs them, rather than answering once and disappearing.
+Kepler answers first as the lead, then splits the work between agents, usually two to four. Each agent opens in its own pane beside the lead, with a name, a colour and its own conversation. Agents keep what they have learned, so the lead can come back to one with a new question.
 
-The lead keeps the left column. Members stack in the column beside it, in the order they joined, up to four panes. Drag the dividers to give one member more room. A fifth member, and any after it, keeps working without a pane: what it pins still reaches the room, its approvals still land in **Waiting on you**, and the lead relays what it finds.
+Up to four agents have a pane at once. Any others keep working without one, and the lead passes on what they find.
 
-{/* SCREENSHOT: kepler/war-room-split.png : state: a war room with five members: the lead and Waiting on you in the left column, four member panes stacked on the right, the fifth member working without a pane */}
+These are ordinary panes. Drag them, resize them or zoom one, and put a terminal or a browser beside them. See [Tabs and split panes](/kepler/workspace#tabs-and-split-panes).
+
+{/* SCREENSHOT: kepler/war-room-split.png : state: a war room in progress: the lead with its approval queue, and worker panes beside it */}
 <Frame>
-  <img src="/images/kepler/war-room-split.png" alt="A Kepler war room in progress. In the left column, the lead reports what the pods and events members found and notes that the fifth member, workloads, is already working. Below it, Waiting on you holds three approvals, one open with Reject, Always, This session and Run. In the right column, four member panes are stacked: pods and events are idle, image and changes are waiting for approval. The fifth member has no pane." />
-  <Caption>Each member works its own angle in its own pane, up to four at once. The fifth, workloads, has no pane, but its approval waits in the same queue.</Caption>
+  <img src="/images/kepler/war-room-split.png" alt="A Kepler war room in progress. The lead's conversation is on the left with the approvals that wait for you, and the agents work in their own panes beside it." />
+  <Caption>Each agent works its own angle in its own pane. Everything that needs your answer waits with the lead.</Caption>
 </Frame>
 
-{/* SCREENSHOT: kepler/war-room-lead.png : state: the lead thread of a finished war room, showing the goal, the members it briefed, and their reports coming back */}
+### Follow the team
+
+The lead's header shows how many agents the room has and how many are working or waiting. Click it to see:
+
+- **Team**: every agent, what it is doing and for how long. Click one to go to its pane. **Show hidden** brings back the panes you closed.
+- **Pinned findings**: what the agents have found so far, and who found it.
+- The tokens the room has used, and **Close room**.
+
+### Manage one agent
+
+The menu in an agent's pane header has:
+
+| Action | What it does |
+|---|---|
+| **Stop** | Stops what the agent is doing now. |
+| **Park** | Sets the agent aside until you choose **Resume**. |
+| **Hide pane** | Closes the pane. The agent keeps working. Closing the pane with `Cmd+W` does the same. |
+| **Remove from room** | Takes the agent out of the room and deletes its work. |
+
+### Approvals and findings
+
+{/* SCREENSHOT: kepler/war-room-lead.png : state: the lead pane zoomed, with the cause so far and three approvals waiting */}
 <Frame>
-  <img src="/images/kepler/war-room-lead.png" alt="The lead thread of a Kepler war room on a cart frontend 502. Kepler splits the work between a frontend agent and a dependencies agent, briefs both, and relays their evidence: cart-api crashlooping on a wrong Redis secret reference." />
-  <Caption>The lead's thread. Kepler briefs each member, relays what they find, and holds the change until the evidence lines up.</Caption>
+  <img src="/images/kepler/war-room-lead.png" alt="The lead's conversation in a Kepler war room about checkout being down. The lead gives the cause so far. Under Waiting on you, one command from the image agent is open with a dry run and the buttons Reject, Always, This session and Run, and two more from other agents wait below it." />
+  <Caption>The lead's conversation. Every approval in the room waits here, with the name of the agent that asked.</Caption>
 </Frame>
 
-**Waiting on you** collects every pending approval from every member in one place, so you are never hunting through panes for the thing that is blocked on you. Bring one forward, read the exact command, and approve or decline it.
+**Waiting on you**, above the lead's composer, collects every approval and question from every agent. Open one, read the exact command, and answer it. **This session** on a card applies to the whole room and ends when the room closes.
 
-Findings a member pins land in the room where every other member can read them. That is how one agent's discovery that the deploy changed a ConfigMap reaches the agent reading the pod logs.
+When an agent finds something that matters, it pins it. Every other agent can read the pinned findings, so when one learns that the deploy changed a ConfigMap, the one reading the pod logs knows too.
 
 ### In Kepler CLI
 
@@ -96,14 +123,14 @@ An illustrative run of the starter prompt above:
 >
 > **Kepler (lead):** Pinned: the page-size change is the likely cause. The bigger responses push the pods past their memory limit and they are killed. Rolling back the ConfigMap value reverts the behaviour without a redeploy. This needs your approval: `kubectl apply` of the previous ConfigMap is waiting in the queue.
 
-Your real run will differ. What stays the same is the shape: a lead that keeps the goal in view, members that each own one angle, pinned findings that cross between them, and one queue for approvals.
+Your own run will differ, but it works the same way: one lead, an agent for each angle, shared findings, and one place for approvals.
 
 ## Rules of the room
 
-- Members share the room's posture and cannot widen it. A member cannot switch itself to Yolo.
-- Only Kepler, as lead, spawns or stops members. Members can post findings and read the room, and nothing more.
-- The always-blocked list applies to everyone in the room. See [Permissions](/kepler/permissions).
-- Closing the room stops every member.
+- Every agent works in the room's mode. An agent cannot switch itself to Yolo.
+- Only you and the lead can add, stop or remove agents.
+- Kepler never runs a command on the always-blocked list, and scale and restart wait for your answer. See [Permissions](/kepler/permissions).
+- Stopping the lead stops every agent. So does closing the room.
 
 ## Make it your own
 
@@ -123,7 +150,7 @@ The nightly batch job failed for the third time. War room: one member on the job
 
 <CardGroup cols={2}>
   <Card title="Postures" icon="shield-halved" href="/kepler/postures">
-    Assist and Yolo, and what the approval dock shows you.
+    Observe, Assist and Yolo, and what each approval asks.
   </Card>
   <Card title="Everyday workflows" icon="list-check" href="/kepler/workflows">
     Single-thread investigations, triage and RCA.

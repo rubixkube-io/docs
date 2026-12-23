@@ -9,7 +9,11 @@ keywords: ["kepler automations", "scheduled checks", "morning brief", "webhook t
 
 An automation is a job Kepler runs without you in the room: a morning brief of what broke overnight, a triage of every alert that arrives by webhook, a check that tells you when a rollout stalls, or a `/triage` command anyone you allowed can send from a chat. You describe it in plain words, check the steps Kepler drafts, and press **Go live**.
 
-This tutorial (1:27) builds automations three ways: from a template, from plain English, and from a Datadog alert that ends in Slack.
+<Note>
+Automations are part of Pro and the 14-day Pro trial. If you move to Free, they pause and are kept.
+</Note>
+
+This tutorial (1:27) builds automations three ways: from a template, from plain English, and from a Datadog alert that ends in Slack. It was recorded on an earlier version, so the page looks a little different.
 
 <Frame>
   <iframe className="w-full aspect-video rounded-xl" src="https://www.youtube-nocookie.com/embed/GHqldYzsyEo?rel=0" title="Kepler Tutorial 03: Automations" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
@@ -26,19 +30,32 @@ Automations are different from [watchers](/kepler/watchers). A watcher belongs t
   <Step title="Describe it, or pick a template">
     Write what you want in the box, for example "Every weekday at 09:00, list pods that are not running in prod and send me a short summary". Or start from one of 15 templates, such as **Incident first responder**, **Deploy guard** or **Certificate expiry check**. Each template card shows the services it touches, and picking one puts its full brief in the box for you to change.
   </Step>
-  <Step title="Check the flow">
-    Kepler drafts the automation as a flow of steps on a canvas. Open any step to change it, and press **Try it** to see what it returns. Reads run for real. Nothing is sent or changed.
+  <Step title="Check the steps">
+    Kepler builds the steps and shows them on one page. Open any step to change it, and press **Try it** to see what the automation returns. Reads run for real. Nothing is sent or changed.
   </Step>
   <Step title="Go live">
     Every edit, yours or Kepler's, lands in a draft. What runs changes only when you press **Go live**.
   </Step>
 </Steps>
 
-An automation opens on **Flow**. **Runs** is its history, with totals for the last day, week and month. **Settings** says what it is for, when it runs, the services it reaches, and the folder its commands run in. Where a service is not connected yet, Settings offers to connect it.
+### The automation's page
+
+| Part | What it holds |
+|---|---|
+| **Brief** | What the automation should do, in your words. Change it and press **Update steps** to have Kepler rebuild the steps. |
+| **When it runs** | The trigger, and whether it runs **only while I'm around** or **even when I'm away**. |
+| **What it does** | The steps, with what each one returned last time. |
+| **What it produces** | Its reports, notifications and messages. |
+
+The page also shows the services the automation uses, and offers to connect the ones that are missing. **Map** draws the steps as a flow chart, and **Page** brings you back.
+
+Click the line that says when it last ran to see **Recent runs**. **All runs** opens the full history. The **⋯** menu has **Run the live version now**, **Pause** or **Resume**, **Discard changes** and **Delete automation**.
+
+By default a scheduled run waits until you are around. Choose **even when I'm away** to have it run on time and leave its results in the Feed.
 
 ### The automation builder
 
-Each automation has its own chat beside the canvas, answered by the **automation builder**, an agent of its own. Ask it to add a step, explain a failed run, or change the schedule. It starts in Assist and changes only the draft, never what is live.
+Each automation has its own chat, answered by the **automation builder**, an agent of its own. Ask it to add a step, explain a failed run, or change the schedule. It starts in Assist and changes only the draft, never what is live.
 
 The builder tries each step before it adds it. Reads run for real, and anything that would change something is only previewed. It can look up an integration's tools and their inputs, read what each step returned on the last run, and see which of your chats are connected, so it can catch a post that would never arrive. For a chat-triggered automation, it can try a step with a sample message.
 
@@ -46,17 +63,17 @@ It cannot run, delete or take an automation live, approve a step, or grant a per
 
 ### Your automations
 
-{/* SCREENSHOT: kepler/automations-home.png : state: the Automations home with four automations, Checkout health check first and Waiting on you, a draft marked Not live yet, two scheduled automations, the pointer on Weekday pod check showing Run now and the menu, template cards below */}
+{/* SCREENSHOT: kepler/automations-home.png : state: the Automations home with four automations, Checkout health check first and Waiting on you, three scheduled automations, template cards below */}
 <Frame>
-  <img src="/images/kepler/automations-home.png" alt="The Kepler Automations home. Under the title, a box to describe a new automation. Below it, the list: Checkout health check comes first and is marked Waiting on you, then a draft marked Not live yet that needs a fix before it can run, then Warning events digest and Weekday pod check with when each runs next. The pointer is on Weekday pod check, which shows Run now and a menu. Template cards follow under Start from a template." />
+  <img src="/images/kepler/automations-home.png" alt="The Kepler Automations home. Under the title, a box to describe a new automation. Below it, the list: Checkout health check comes first and is marked Waiting on you, then Certificate watch, Warning events digest and Weekday pod check with when each one runs. Template cards follow under Start from a template." />
   <Caption>The Automations home. Automations waiting on you come first.</Caption>
 </Frame>
 
-The Automations home lists every automation with the services it reaches, when it runs, and what comes next: the next run, **Waiting on you**, or why the last run failed. The ones waiting on you come first. A draft that has never gone live is marked **Not live yet**, and says so when it needs a fix before it can run.
+The Automations home lists every automation with the services it reaches, when it runs, and what comes next: the next run, **Waiting on you**, or why the last run failed. The ones waiting on you come first. A draft that has never gone live is marked **Not live yet**, and says so when it needs a fix before it can run. The list shows five at first. **Show all** opens the rest.
 
 - **Waiting on you** opens the approval in the Feed.
 - Point at a row for its actions. **Latest** opens its latest report in the Feed, and **Run now** runs the live version.
-- The menu beside them has **Open latest on canvas**, and **Pause** or **Resume**.
+- The menu beside them has **Open latest on canvas**, which opens the report in its own pane, and **Pause** or **Resume**.
 
 ## Triggers
 
@@ -74,7 +91,7 @@ What a webhook or a chat message carries is treated as data, never as instructio
 
 Go live to get the webhook's address and token. The sender posts JSON to the address, with the token in a header. Both have a copy button on the trigger, and **Copy a curl command** gives you a request to try from a terminal.
 
-- **Send a test** sends a test event and starts a real run, marked as a test. It shows under **Runs**.
+- **Send a test** sends a test event and starts a real run, marked as a test. It shows in **Recent runs**.
 - **New token** replaces the token. The old one stops working at once, so update your alert source after you press it.
 - Only this machine can reach the address, so a sender elsewhere needs a tunnel or a relay.
 
@@ -137,7 +154,8 @@ Automations run with nobody watching, so the limits are tighter than in a chat:
 - An automation runs in Observe or Assist, never Yolo.
 - A step that changes something, such as a command that is not a read, an integration call that creates or updates, or a post to a conversation, runs only with the permission you give at **Go live**: **Every run**, or **Ask me each time**. Ask me each time pauses the run and asks you in the Feed and on your phone, for up to an hour. If nobody answers, the step is skipped and the run finishes, or the run stops, as you chose.
 - The permission is tied to exactly what that step does. Edit the step and Go live asks again. Kepler cannot give or widen it. To take a permission back, press **Take back this permission** on the step.
-- Commands on the [always-blocked list](/kepler/permissions#always-blocked) are refused when you save, and again when the step would run.
+- A step that scales or restarts something needs this permission too.
+- Commands on the [always-blocked list](/kepler/permissions#always-blocked), such as a delete, are refused when you save, and again when the step would run.
 - Each run has a budget for model tokens and run time. A run that hits either ends and says so. Kepler never switches to a cheaper model to finish.
 
 A good pattern for a fix is to have the automation press a button your team already built: pause with **Ask me first**, trigger your existing rollback pipeline, then wait until a check confirms the fix.

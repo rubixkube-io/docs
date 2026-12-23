@@ -17,17 +17,17 @@ To run one of these on a schedule, when an alert arrives, or from a `/command` i
 - [Investigate a failing pod or service](#investigate-a-failing-pod-or-service)
 - [Get a root cause write-up](#get-a-root-cause-write-up)
 - [Review a deploy, or roll one back](#review-a-deploy-or-roll-one-back)
-- [Read a dashboard in the browser panel](#read-a-dashboard-in-the-browser-panel)
+- [Read a dashboard in the browser](#read-a-dashboard-in-the-browser)
 - [Bring terminal output into the chat](#bring-terminal-output-into-the-chat)
 - [Find or write a runbook](#find-or-write-a-runbook)
 - [Hand off to the next shift](#hand-off-to-the-next-shift)
 - [Ask what happened last time](#ask-what-happened-last-time)
 - [Get a plan before anything runs](#get-a-plan-before-anything-runs)
 
-{/* SCREENSHOT: kepler/observe-answer.png : state: an Observe reply to "Why is checkout crashlooping in prod?": a row per kubectl command, a "Not run" row for the refused patch, then Finding, Evidence and the start of the remediation */}
+{/* SCREENSHOT: kepler/observe-answer.png : state: an Observe reply to "Why is checkout crashlooping in prod, and can you fix it?": a row per kubectl command, a "Not run" row for the refused patch, then the cause, Evidence and Fix */}
 <Frame>
-  <img src="/images/kepler/observe-answer.png" alt="A Kepler answer in Observe: a row for each kubectl command it ran, a Not run row for a patch Observe refused, then a Finding about a misnamed ConfigMap key, an Evidence list quoting the pod log and the deployment's change cause, and a safe remediation." />
-  <Caption>Every command Kepler runs is a row you can expand. Each claim in Evidence names the command it came from.</Caption>
+  <img src="/images/kepler/observe-answer.png" alt="A Kepler answer in Observe: a row for each kubectl command it ran, a Not run row for a patch Observe refused, then the cause, a misnamed ConfigMap key. An Evidence list quotes the pod log and the release that changed it, and Fix shows the command to run." />
+  <Caption>The steps Kepler ran, the cause, the evidence and the fix. You can open every step.</Caption>
 </Frame>
 
 ## Triage an alert
@@ -42,7 +42,7 @@ Suppose a page just came in for the payments service and you need to know in two
 Payments latency alert fired at 14:02. Is it real, what is affected, and is it getting worse?
 ```
 
-Kepler checks the service's pods, recent events and logs, reads whatever dashboards it has access to, and answers with severity, blast radius and a first hypothesis. Each command it ran is a card in the chat, so you can see the evidence rather than take its word.
+Kepler checks the service's pods, recent events and logs, reads whatever dashboards it has access to, and answers with how bad it is, what it affects and a first idea of the cause. The commands it ran are in the chat, so you can check the evidence yourself.
 
 <Tip>
 Say what "normal" looks like if Kepler has not seen this service before. "Normally under 200 ms p99" turns a vague answer into a precise one. Kepler remembers it for next time.
@@ -64,7 +64,7 @@ Why is checkout-7d9f crashlooping? Check the previous container's logs, not the 
 Something in the cart namespace is returning 502s. Find which pod and why.
 ```
 
-Kepler works the problem the way you would: describe the pod, read the termination reason, pull the previous logs, compare the mounted config against the last change. On long investigations a checklist appears above the composer and ticks itself off as it goes. When it reaches a real fork it stops and asks you, in a card over the composer, rather than guessing.
+Kepler works the problem the way you would: describe the pod, read the termination reason, pull the previous logs, compare the mounted config against the last change. On long investigations it keeps a checklist, which you can follow under **Tasks** in **This thread**, from the indicator at the top right. When Kepler needs a decision from you, it stops and asks in a card above the composer.
 
 ## Get a root cause write-up
 
@@ -78,7 +78,7 @@ Suppose the incident is over and you owe a postmortem.
 Write the RCA for the 502s we just fixed. Timeline, cause, evidence, what we changed, what would have caught it earlier.
 ```
 
-Kepler assembles the write-up from the investigation in the thread, the commands it ran and what it already knows about the service. Ask for it as an artifact and it lands in the Artifacts tab of the Memory panel under a stable name, versioned each time you ask for a revision.
+Kepler assembles the write-up from the investigation in the thread, the commands it ran and what it already knows about the service. Ask for it as an artifact and it opens in its own pane, with a new version each time you ask for a change. You can find it later in Memory, on the **Artifacts** tab. Artifacts are part of Pro.
 
 ## Review a deploy, or roll one back
 
@@ -98,13 +98,13 @@ Both of those are read-only. When you are ready to act, switch to **Assist** wit
 /rollback api v2.14.1
 ```
 
-Kepler works out the rollback and proposes it step by step in the approval dock over the composer. Nothing runs until you approve it. Any step on the always-blocked list, such as a rollout undo, Kepler hands to you to run yourself in the terminal panel, with the checks to do before and after.
+Kepler works out the rollback and asks you to approve it step by step. Nothing runs until you do. Kepler never runs a rollout undo itself. It gives you the command to run in your own terminal, with the checks to do before and after.
 
 <Note>
-Deleting, scaling, draining and restarting rollouts stay blocked in every posture. Kepler will tell you when it hits that floor and give you the command to run yourself. See [Permissions](/kepler/permissions).
+Scaling and restarting always ask you first, even in Yolo. Deleting, draining and undoing a rollout are blocked in every mode, and Kepler gives you the command to run yourself. See [Permissions](/kepler/permissions).
 </Note>
 
-## Read a dashboard in the browser panel
+## Read a dashboard in the browser
 
 Suppose the answer is on a Grafana board and you would rather not describe the graph in words.
 
@@ -116,13 +116,13 @@ Open https://grafana.internal/d/checkout and tell me what p99 latency did betwee
 Look at the error-rate panel on the dashboard I have open. Did the spike line up with the deploy?
 ```
 
-Paste a dashboard URL and the browser panel opens beside the chat. Log in once and Kepler can read that dashboard from then on. It reads the page, takes screenshots when it needs to, and quotes what it saw.
+Paste a dashboard URL and Kepler opens it. With Kepler for Chrome set up, that is your own browser, where you are already signed in. Otherwise it is the browser inside Kepler, and you sign in once. Kepler reads the page, takes screenshots when it needs to, and quotes what it saw. See [Browser settings](/kepler/settings#browser).
 
 ## Bring terminal output into the chat
 
 Suppose you already ran the command yourself and want Kepler to interpret the output.
 
-Open the terminal with `Cmd+J` (`Ctrl+J` on Windows and Linux). Everything you and Kepler run appears here. Click any command in the scrollback and Kepler receives the command together with its output. Then ask:
+Open the terminal with `Cmd+J` (`Ctrl+J` on Windows and Linux) and run your command. Click the dot beside it and choose **Add to chat**. Kepler gets the command together with its output. Then ask:
 
 ```
 That describe output I just sent you. Why is the readiness probe failing?
@@ -142,7 +142,7 @@ Suppose you need the procedure for something you do twice a year.
 Is there a runbook for draining a node in the payments cluster? If not, write one from what we did today.
 ```
 
-Kepler searches its memory for a matching runbook and summarizes it. If there is none, it drafts one from the current thread and saves it, so the next person who asks gets a real answer.
+Kepler looks for a matching runbook and summarizes it. If there is none, it can write one from the current conversation and save it as an artifact, so you have it next time.
 
 ## Hand off to the next shift
 
@@ -180,7 +180,9 @@ Suppose the fix is several steps and you want to read the whole thing before the
 /plan move the cart service to the new node pool without downtime
 ```
 
-Kepler writes the change out as a plan you can read and edit. Nothing runs while you review it. When you approve, the plan sits above the composer and ticks off each step as it lands. `/plan` works in every posture, including Observe.
+Kepler writes the change out as a plan and shows it above the composer. Nothing runs while you read it. To change the plan, say what to adjust. Then choose **Execute plan** or **Drop plan**.
+
+**Execute plan** switches the conversation to Assist, so Kepler still asks before each change. The steps then tick off in **This thread**. `/plan` works in every mode, including Observe.
 
 ## Where to go next
 
@@ -192,7 +194,7 @@ Kepler writes the change out as a plan you can read and edit. Nothing runs while
     Ask Kepler to keep an eye on something and wake you.
   </Card>
   <Card title="Postures" icon="shield-halved" href="/kepler/postures">
-    Observe, Assist and Yolo, and the approval dock.
+    Observe, Assist and Yolo, and what each one asks.
   </Card>
   <Card title="Commands and shortcuts" icon="terminal" href="/kepler/commands">
     Every slash command used on this page.

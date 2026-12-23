@@ -7,7 +7,7 @@ keywords: ["kepler settings", "kepler models", "bring your own model", "ollama k
 "og:description": "Every dial in one window."
 ---
 
-Open Settings with `Cmd+,` (`Ctrl+,` on Windows and Linux) or run `/settings` in the chat. The sidebar groups the sections into four clusters: the app itself, what Kepler uses and may touch, what it knows, and labs. This page walks the sections in the order they appear in the sidebar. Where a topic has its own page, this page stays short and links to it.
+Open Settings with `Cmd+,` (`Ctrl+,` on Windows and Linux) or run `/settings` in the chat. This page lists the sections in the order they appear there. Where a topic has its own page, you will find a short summary here and a link.
 
 ## App
 
@@ -17,7 +17,7 @@ Open Settings with `Cmd+,` (`Ctrl+,` on Windows and Linux) or run `/settings` in
 |---|---|
 | Account | Who you are signed in as, and **Log out**. Signing out leaves your history, memory and settings on this device. |
 | About | The installed version and update status. |
-| Privacy | A statement of what leaves your machine: only calls to the model you chose and to your own tools. Conversation history and memory stay local. |
+| Privacy | Conversation history and memory stay on this computer. Kepler connects out only for your chosen model, your own tools, sign-in, your plan and updates. **Share usage with RubixKube** is off until you turn it on. It shares which features you use, never what you type or run. |
 | Dictation | Speak into the composer and Kepler types it out, using the operating system's own recognizer on your machine. macOS only. |
 | While you are away | Whether Kepler keeps running when you close the window, so watchers and scheduled work can still reach you. On macOS this needs **Allow in the Background** under **System Settings > General > Login Items**. Also: let watchers reach you on a channel, and run scheduled work on time. |
 | Signature | The name and emoji Kepler stamps on replies it sends on your channels, so its messages never read as yours. **Sign replies everywhere** is off by default because Telegram, Slack and Discord already show Kepler's own name. |
@@ -29,19 +29,51 @@ Open Settings with `Cmd+,` (`Ctrl+,` on Windows and Linux) or run `/settings` in
 | Appearance | Light, Dark, or System. System follows your OS. Applies to the app and the terminal. | System |
 | Theme | Pick a colour theme for the resolved mode, from Apple, Catppuccin, Dracula, Nord, Tokyo Night and more. | |
 | Accent | Optionally override the theme's highlight colour. | The theme's own accent |
-| Interface scale | Zoom the whole UI. | |
-| Tool-call density | How much detail each tool card shows in the chat. | |
+| Window opacity | How see-through the sidebar and window frame are, from 40% to 100%. 100% is solid. | 82% |
+| Pane opacity | How see-through the chat, terminal and other panes are, from 75% to 100%. Keep it high for easy reading. | 96% |
+| Interface scale | Zoom the whole window in or out. | |
+| Tool-call density | How Kepler's steps show in a conversation. **Compact** folds several steps into one row. **Detailed** shows every step. **Natural** folds the most, keeps the conversation at the bottom of the pane, and gives shorter replies. | Compact |
 | Response style | How much Kepler says while it works, in every chat. **Quiet** gives only the answer. **Normal** adds a short line before and after each step. **Verbose** also opens every step. `/style` in the chat sets the same thing. | Normal |
+| Night sky | The star chart behind a new session. | |
+| Reduce motion | Fewer animations. | |
+| Voice and Volume | Short sounds when something needs you, such as an approval or an alert. | |
+
+{/* SCREENSHOT: kepler/appearance-settings.png : state: Settings > Appearance with the theme, the two opacity sliders and Tool-call density in view */}
+<Frame>
+  <img src="/images/kepler/appearance-settings.png" alt="Kepler's Appearance settings, with the theme, the Window opacity and Pane opacity sliders, and Tool-call density." />
+  <Caption>Set the theme and how see-through the window is.</Caption>
+</Frame>
 
 ### Plan & Usage
 
-Kepler runs locally and is free: no seats, no cloud, no limits. This section shows your plan and what this month has cost so far in model spend, updated as you work. Cloud plans add team sync, shared memory and hosted automations.
+This section shows the plan you are on, how much of it you have used, and what your models have cost this month.
 
-Below it, **Activity** lists recent work on three tabs: **Runs**, **Tool calls**, and **Hooks** (every hook run over the last 30 days). A run you cancel still counts the tokens it spent.
+#### What each plan includes
+
+| | Free | Pro |
+|---|---|---|
+| Kepler on your own model keys | Yes | Yes |
+| Hosted Kepler models | No | Yes |
+| [Watchers](/kepler/watchers) | 3 | Unlimited |
+| [War rooms](/kepler/war-room) | No | Yes |
+| [Automations](/kepler/automations) and the [Feed](/kepler/workspace#the-feed) | No | Yes |
+| [Topology](/kepler/topology) | No | Yes |
+| [Remote access](/kepler/remote-access) | No | Yes |
+| [Channels](/kepler/channels) | No | Yes |
+| New [artifacts](/kepler/workspace#artifacts) | No | Yes |
+| Computers you can sign in on | 1 | 3 |
+
+A new account starts with a 14-day trial of Pro. If you move to Free, you keep your sessions, memory and settings, and can still read your artifacts. Automations, channels and any watchers past the third stop running. **Upgrade to Pro** opens the payment in your browser.
+
+[Postures](/kepler/postures) and [permissions](/kepler/permissions) work the same on both plans.
+
+#### Activity
+
+**Activity** lists recent work on three tabs: **Runs**, **Tool calls**, and **Hooks** (every hook run over the last 30 days). A run you cancel still counts the tokens it spent.
 
 #### Hosted model usage
 
-On a plan that includes the hosted Kepler models, two bars show how much of their usage is left.
+On Pro, two bars show how much of their usage is left.
 
 | Bar | What it measures | Resets |
 |---|---|---|
@@ -52,7 +84,7 @@ Both limits reset on their own. Models you connect with your own key are not cou
 
 #### Credit
 
-Credit keeps the hosted models working after you reach a limit. It is a one-time buy, not a subscription, and lasts a year from when you buy it. **Buy credit** opens the payment in your browser.
+Credit keeps the hosted models working after you reach a limit on Pro or the trial. It is a one-time buy, not a subscription, and lasts a year from when you buy it. **Buy credit** opens the payment in your browser.
 
 - **Your plan always pays first.** Credit is used when you reach either limit, until that limit resets. After a reset your plan pays again.
 - **You can see when credit is paying.** The bar for that limit says **Now using your credit**, and a line under the composer names the limit and when it resets, for example "5-hour limit reached. Continuing on credit until 3:40 PM."
@@ -64,17 +96,28 @@ If you reach a limit with credit turned off, the card above the composer offers 
 
 ### Models
 
-Kepler runs on two models: a capable **main model** for reasoning and chat, and a fast **worker model** for the background lanes it spins up. Pick either from the composer's model picker or with `/model`. Whichever model you pick is the one that runs, every turn. Kepler never switches models on its own: if a call fails, it retries the same model or tells you.
+Kepler runs on two models: a capable **main model** for reasoning and chat, and a fast **worker model** for smaller background jobs. Set both here. To use a different model in one conversation, pick it in the composer's model menu or type `/model`. Kepler keeps using the model you pick until you change it.
 
-Reasoning effort is a slider in the same picker, or `/effort`. **Auto** lets the model decide.
+On your own key, a failed call is tried again on the same model, or Kepler tells you it could not finish. If a hosted model is busy or down, another hosted model answers that request so your work does not stop. Your pick stays the same. Reaching a usage limit never switches the model.
+
+The composer's model menu has two more settings for the conversation you are in:
+
+- **Reasoning**: how hard the model thinks before it answers. Click the arrow beside the model to open it. **Auto** leaves it to the model. The levels you see depend on the model. `/effort` does the same.
+- **Max mode**: lets the conversation use the model's full context window.
+
+{/* SCREENSHOT: kepler/model-picker.png : state: the composer's model menu open, hosted models listed, Max mode at the foot, the Reasoning menu open beside the selected model */}
+<Frame>
+  <img src="/images/kepler/model-picker.png" alt="The model menu in the Kepler composer. It lists the hosted Kepler models, with Gemini 4 Argon selected and the Max mode switch below. Beside it, the Reasoning menu offers Auto, Low, Medium and High." />
+  <Caption>Pick the model, how hard it thinks, and how much it can hold.</Caption>
+</Frame>
 
 Two optional picks sit beside them. The **image model** draws images when your chat model cannot. The **decision model** answers typed questions in about a second, and Kepler uses it to double-check commands before they run. It is off by default. See [Decision model](/kepler/decision-model).
 
-**Providers.** Enable a provider, add its key, and its models appear in the picker. Keys stay on this machine.
+**Providers.** Turn on a provider, add its key, and its models appear in the model menu. **Manage models** on a provider lists all of its models, so you can choose which ones to show. Keys stay on this computer.
 
 | Provider | Notes |
 |---|---|
-| Kepler | Hosted models (Gemini 4 Argon, Gemini 4 Hydrogen, Gemini 3.8 Flash), part of Pro and the 14-day trial. No key to manage. |
+| Kepler | Hosted models, such as DeepSeek V4.1 Flash and Gemini 4 Argon. Part of Pro and the 14-day trial. No key to manage. The model menu shows three at first. Turn on more with **Manage models**. |
 | Anthropic | Your own API key. |
 | OpenAI | Your own API key. |
 | OpenAI Codex | Sign in with your ChatGPT plan, and your account's own models appear. |
@@ -94,11 +137,11 @@ The picker shows how each model is billed. Background work, such as watchers and
 
 | Setting | What it does | Options |
 |---|---|---|
-| Working window cap | How much of the model's window Kepler uses before compacting. Keeps cost and latency in check on large-window models. Flip **Max mode** in the composer to use the full window for one conversation. | 128K, 250K, 500K, 1M |
-| Auto-compact | Summarize older turns when the working window fills, so long sessions keep going. | On or off |
-| Compact at | How full the working window gets before compaction runs. | 75, 80, 82, 90 percent |
+| Working window cap | How much of the conversation the model reads at once. A lower cap is faster and costs less. **Max mode** in the model menu uses the full window for one conversation. | 128K, 250K, 500K, 1M |
+| Auto-compact | Summarizes older turns when the window fills up, so long conversations keep going. | On or off |
+| Compact at | How full the window gets before Kepler summarizes. | 75, 80, 82, 90 percent |
 
-You can also compact by hand at any time with `/compact`.
+You can also do this at any time with `/compact`.
 
 ### Tools & MCP
 
@@ -113,17 +156,17 @@ One place for plugins, skills, hooks, slash commands and specialist agents, with
 
 ### Permissions
 
-What you have allowed for good, your command rules, the always-blocked list, and the Files, Shell and MCP servers switches, each set to allow, ask or block. See [Permissions](/kepler/permissions).
+What Kepler may do with files, the shell, MCP servers and secrets, what you have always allowed, your own command rules, and the always-blocked list. See [Permissions](/kepler/permissions).
 
 ### Browser
 
-Kepler can work in your own browser, with the sites you are already signed in to, or in the Browser panel inside Kepler.
+Kepler can work in your own browser, with the sites you are already signed in to, or in the browser built into Kepler.
 
 | Setting | What it does |
 |---|---|
 | Kepler for Chrome | **Set up** adds the Kepler for Chrome extension to your browser and shows whether it is connected. Works with Chrome, Edge, Brave, Arc, Vivaldi, Opera and Chromium. Kepler opens its own tabs there. |
-| Built-in browser | The Browser panel (`Cmd+B`). It has its own profile, so it has none of your browser's logins. **Clear browsing data** empties it. |
-| Open pages in | **Automatic** opens websites in your browser and localhost and local files in the built-in one. **Your browser** opens every page in yours. **Built-in** opens every page in the panel. In a chat you can also say "use my browser" or "use the built-in browser". |
+| Built-in browser | The browser that opens in a pane (`Cmd+B`). It has its own profile, so it has none of your browser's logins. **Clear browsing data** empties it. |
+| Open pages in | **Automatic** opens websites in your browser and localhost and local files in the built-in one. **Your browser** opens every page in yours. **Built-in** opens every page in Kepler. In a chat you can also say "use my browser" or "use the built-in browser". |
 
 In either browser, Kepler asks before anything it can't undo, such as buying, sending a message, deleting or creating an account, in every posture. It never types passwords or one-time codes. At a sign-in, CAPTCHA or two-factor page it stops and waits for you.
 
@@ -143,7 +186,7 @@ Switch **Work on other machines** on to let a thread work on a server, a cloud V
 
 ### Memory
 
-Import, export, reindex, rebuild the graph, wipe, and read shadow briefs. See [Memory](/kepler/memory#settings-memory).
+Choose whether Kepler learns in the background, see the profile it has built of how you work, import and export memories, and wipe everything. See [Memory](/kepler/memory#settings-memory).
 
 ### Watchers
 
@@ -153,7 +196,7 @@ Every watcher across every session, with counts for watching, checks, alerts sen
 
 | Setting | What it does |
 |---|---|
-| Scanning | On or paused. Kepler reads your clusters, hosts, cloud accounts and repositories on a schedule to keep its map current. Nothing leaves your machine, and it only looks at what you already have access to. |
+| Scanning | On or paused. Kepler reads your clusters, hosts, cloud accounts and repositories on a schedule to keep its map current. The map stays on your computer, and Kepler only looks at what you already have access to. See [what goes to your model](/kepler/topology). |
 | Frequency | How often Kepler checks for changes, from every 5 minutes to every 6 hours. |
 | Enrich from chat sessions | How often Kepler reads your recent chats to learn what you call things. |
 | Sources | Each source it reads and its last status. |
@@ -168,6 +211,7 @@ See [Topology](/kepler/topology).
 
 | Experiment | What it does |
 |---|---|
+| Agent sessions | Run Claude Code, Codex and other coding agents inside Kepler, on your own account. Off by default. See [Agent sessions](/kepler/agent-sessions). |
 | CLI helper | Install or update the Kepler CLI, the `kepler` command, which uses the app's agent from any terminal, with the same chats and sign-in. After you update the app, click **Update** here. See [Kepler CLI](/kepler/terminal). |
 
 <Note>
@@ -178,7 +222,7 @@ Settings that talk to the agent show "Can't reach Kepler" if the app is still st
 
 <CardGroup cols={2}>
   <Card title="Permissions" icon="lock" href="/kepler/permissions">
-    The rules layer under the posture.
+    What Kepler may do, and what it never does.
   </Card>
   <Card title="Memory" icon="brain" href="/kepler/memory">
     What Kepler remembers and how to edit it.

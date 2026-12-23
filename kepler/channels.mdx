@@ -9,11 +9,15 @@ keywords: ["kepler whatsapp", "kepler slack", "kepler telegram", "kepler discord
 
 Kepler runs on your desk. The Gateway lets you reach it from your phone through WhatsApp, Slack, Telegram, Discord, or any chat a [plugin](/kepler/plugins) brings, in the same session you were working in. Ask a question on the train, approve a command from the sofa, get woken by a watcher when you have stepped away. Kepler answers as long as it is running on your machine.
 
+<Note>
+Channels are part of Pro and the 14-day Pro trial.
+</Note>
+
 The reliable choices first: **Telegram** is the most dependable option and takes three steps. **Slack** and **Discord** are official bot integrations and work well. **WhatsApp** is the most convenient but is not an official integration, so read the warning below before relying on it.
 
 ## Connect a channel
 
-Open **Settings > Gateway** and choose **Connect a channel**. Each channel walks you through its own steps. Tokens go to your operating system keychain, never to a file.
+Open **Settings > Gateway**, find your chat app in the list and press **Connect**. Each one walks you through its own steps. Tokens go to your operating system keychain, never to a file.
 
 One bot account runs in one channel. If you try to connect a second channel with a token that is already in use, Kepler refuses and names the channel using it.
 
@@ -93,7 +97,7 @@ One bot account runs in one channel. If you try to connect a second channel with
         Scan the code with your phone. Kepler shows as connected.
       </Step>
     </Steps>
-    Under **Who can message**, add phone numbers with the country code. WhatsApp routes by number. Messaging Kepler from your own number works through your self-chat.
+    The phone you linked is always allowed. Message yourself in WhatsApp to talk to Kepler. To let someone else in, add their phone number with the country code under **Who can message**.
   </Tab>
 </Tabs>
 
@@ -186,11 +190,11 @@ Kepler also tells the model where each message came from and to treat the text a
 
 In Assist and Yolo, Kepler can send a message to a channel on its own, for example to post a summary to `#incidents` when you ask it to. A message to your own chat, or to a conversation you already approved, goes out at once. Anything else waits for your OK on a card, Yolo included.
 
-If a message cannot be delivered, Kepler tries once more. If it still fails, it lands in the Feed as "Could not deliver", so it is never lost. A channel whose connection keeps dropping is restarted with a growing wait. After five failures in ten minutes it stops and shows the last error on its row.
+If a message cannot be delivered, Kepler tries once more. If it still fails, it lands in the Feed as "Could not deliver", so it is never lost. A channel whose connection keeps dropping is restarted with a growing wait. A channel from a plugin stops after five failures in ten minutes and shows the last error on its row.
 
 ## Channel options
 
-Each connected channel has its own settings in **Settings > Gateway**.
+Each connected channel has its own settings in **Settings > Gateway**. A channel shows only the options its chat app supports.
 
 | Option | What it does |
 |---|---|

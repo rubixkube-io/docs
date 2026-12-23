@@ -30,7 +30,7 @@ Open **Settings > Customize**, pick the **Plugins** chip, and choose **Add plugi
 
 Before anything is installed you see what the plugin contains: its hooks and MCP servers with the exact commands they run, then its skills, commands and agents. Parts Kepler does not run yet are listed too.
 
-Each installed plugin has a switch and a menu with **Settings** (when the plugin asks for any), **Check for update** and **Remove**.
+Each installed plugin has a switch and a menu with **View contents**, **Settings** (when the plugin asks for any), **Check for update** and **Remove**.
 
 ## What a plugin adds
 
@@ -78,8 +78,9 @@ A plugin can declare the sign-in in its `.mcp.json` the way Claude Code reads it
 ## Trust
 
 - Nothing changes without you. Kepler can only propose, and every change waits for your card.
-- Kepler keeps its own copy of each plugin and records a fingerprint of its files. If those files change on disk afterwards, the plugin stops loading and shows **Changed on disk** until you review it again. Kepler's own file tools cannot write there.
+- Kepler keeps its own copy of each plugin and records a fingerprint of its files. If those files change on disk afterwards, the plugin stops loading and shows **Changed on disk**. Choose **Review changes** in its menu, then **Accept these files** to use it again. Kepler's own file tools cannot write there.
 - **Check for update** fetches the source again. A change comes back as a review, and nothing changes until you approve it.
+- If a plugin's MCP server offers skills of its own, they are off until you turn each one on in [Customize](/kepler/customize#skills).
 - Plugin hooks follow the same rules as yours: they can block or ask, never approve, and commands on the [always-blocked list](/kepler/permissions#always-blocked) are refused.
 
 ## Make a plugin
@@ -104,7 +105,7 @@ To give a plugin an icon, add `logo` or `icon` to its manifest, or put `assets/l
 
 ### Plugins made for other agents
 
-Kepler also installs plugins and marketplaces in the Claude Code and Cursor formats. When a plugin has no `.kepler-plugin/` folder, Kepler reads `.claude-plugin/`, then `.cursor-plugin/`. The contents are the same format. Plugins you already installed for Claude Code on this machine are listed under **From Claude Code** with an **Import** button.
+Kepler also installs plugins made for Claude Code and Cursor. When a plugin has no `.kepler-plugin/` folder, Kepler reads `.claude-plugin/`, then `.cursor-plugin/`. Marketplaces work from `.kepler-plugin/` or `.claude-plugin/`. Plugins you already installed for Claude Code on this machine are listed under **From Claude Code** with an **Import** button.
 
 ## Where things live
 
